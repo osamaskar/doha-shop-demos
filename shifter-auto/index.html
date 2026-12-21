@@ -189,9 +189,11 @@
 .open i{animation:ring 1.6s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #1F9D5588}100%{box-shadow:0 0 0 10px #1F9D5500}}}
 @media(min-width:860px){.dash-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
 
-.mapbox{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;min-height:300px;background:#e9ecef;display:flex;flex-direction:column}
-.mapbox iframe{border:0;width:100%;flex:1;min-height:260px;display:block}
-.map-go{display:block;text-align:center;padding:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg,var(--paper,#fff))}
+.mapbox{position:relative;display:block;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#e9ecef;text-decoration:none}
+.mapbox img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .6s ease}
+.mapbox:hover img{transform:scale(1.03)}
+.map-go{display:block;text-align:center;padding:14px;font-weight:600;background:var(--ink);color:var(--bg,var(--paper,#fff))}
+.osm{position:absolute;right:6px;bottom:54px;font-size:10px;background:#fffc;color:#333;padding:1px 5px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -363,7 +365,7 @@
           <div class="fact"><dt data-i18n="where">Location</dt><dd data-i18n="whereV">Doha, Qatar (plus code 6GRF+WR)</dd></div>
         </dl>
       </div>
-      <div class="mapbox"><iframe src="https://maps.google.com/maps?q=25.242305,51.524566&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe><a class="map-go" href="https://www.google.com/maps/place/?q=place_id:ChIJ4yrzI_3PRT4RaxJOdEeAJe0" target="_blank" rel="noopener"><span data-i18n="dir">Get directions in Google Maps</span></a></div>
+      <a class="mapbox" href="https://www.google.com/maps/place/?q=place_id:ChIJ4yrzI_3PRT4RaxJOdEeAJe0" target="_blank" rel="noopener"><img src="map.jpg" alt="Map" width="960" height="540" loading="lazy"><span class="map-go" data-i18n="dir">Get directions in Google Maps</span><small class="osm">© OpenStreetMap</small></a>
     </div>
   </section>
 </main>

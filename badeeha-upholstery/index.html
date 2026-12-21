@@ -122,9 +122,11 @@ html[dir=rtl] .feat h2{line-height:1.3}
 .frame{position:absolute;inset:0;border:16px solid #1b1b1d;border-radius:18px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,6% 10%,6% 90%,94% 90%,94% 10%,6% 10%);background:#1b1b1d}
 
 
-.mapbox{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;min-height:300px;background:#e9ecef;display:flex;flex-direction:column}
-.mapbox iframe{border:0;width:100%;flex:1;min-height:260px;display:block}
-.map-go{display:block;text-align:center;padding:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg,var(--paper,#fff))}
+.mapbox{position:relative;display:block;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#e9ecef;text-decoration:none}
+.mapbox img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .6s ease}
+.mapbox:hover img{transform:scale(1.03)}
+.map-go{display:block;text-align:center;padding:14px;font-weight:600;background:var(--ink);color:var(--bg,var(--paper,#fff))}
+.osm{position:absolute;right:6px;bottom:54px;font-size:10px;background:#fffc;color:#333;padding:1px 5px;border-radius:3px}
 </style></head><body>
 <div class="demo" data-i18n="demo">Concept preview made for Badeeha Upholstery &amp; Car Accessories. Not live yet.</div>
 <header><div class="wrap bar"><a class="logo" href="#top"><bdi dir="ltr">Badeeha</bdi><small data-i18n="logoSub">Upholstery, Accessories &amp; Garage</small></a>
@@ -183,7 +185,7 @@ html[dir=rtl] .feat h2{line-height:1.3}
 <div class="fact"><dt data-i18n="hours">Hours</dt><dd data-i18n="hoursAsk">Call or WhatsApp for today&#x27;s hours</dd></div>
 <div class="fact"><dt data-i18n="phone">Phone</dt><dd><a href="tel:+97477078424" dir="ltr">+974 7707 8424</a></dd></div>
 <div class="fact"><dt data-i18n="where">Location</dt><dd data-i18n="whereV">Building 297, Zone 50, Street 351, Doha (plus code 6H89+86)</dd></div></dl></div>
-<div class="mapbox"><iframe src="https://maps.google.com/maps?q=25.215852,51.568020&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe><a class="map-go" href="https://www.google.com/maps/place/?q=place_id:ChIJB20rJ57PRT4RMWmdYRvjVRw" target="_blank" rel="noopener"><span data-i18n="dir">Get directions in Google Maps</span></a></div></div></section>
+<a class="mapbox" href="https://www.google.com/maps/place/?q=place_id:ChIJB20rJ57PRT4RMWmdYRvjVRw" target="_blank" rel="noopener"><img src="map.jpg" alt="Map" width="960" height="540" loading="lazy"><span class="map-go" data-i18n="dir">Get directions in Google Maps</span><small class="osm">© OpenStreetMap</small></a></div></section>
 </main><footer><div class="wrap" data-i18n="foot">© 2026 Badeeha Upholstery &amp; Car Accessories, Qatar</div></footer>
 <nav class="dock"><a class="d-call" href="tel:+97477078424" data-i18n="call">Call now</a><a class="d-wa" href="https://wa.me/97477078424" target="_blank" rel="noopener" data-i18n="wa">WhatsApp us</a></nav>
 <script>
