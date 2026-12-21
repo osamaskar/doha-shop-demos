@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز استدامة للتدريب | Estidama Training Center – Doha</title>
+<meta name="description" content="مركز استدامة للتدريب في الدوحة: برامج الكوتشينج المعتمدة، إعداد المدربين، وتطوير المهارات. نُعِدّ كوادر مستدامة تؤهّل كوادر أخرى.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#6C0D37;      /* logo burgundy */
+  --plum-soft:#F7EAF0;
+  --green:#007E43;     /* logo green */
+  --green-soft:#E5F3EB;
+  --ink:#1D1620;
+  --muted:#6A6070;
+  --line:#E7E1E5;
+  --mist:#F6F5F4;
+  --white:#fff;
+  --f:"Readex Pro",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--ink);background:var(--white);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+html[lang=en] body{line-height:1.6}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.demo{background:var(--ink);color:#EDE6EA;font-size:13px;text-align:center;padding:6px 14px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:70px}
+.brand img{height:46px;width:auto}
+nav.main{display:none;gap:26px;margin-inline-start:auto;font-size:15px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav.main a:hover{color:var(--plum)}
+.bar-end{display:flex;gap:10px;align-items:center;margin-inline-start:auto}
+.lang{font:500 14px var(--f);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--ink)}
+.cta-s{display:none;text-decoration:none;font-weight:600;font-size:14px;background:var(--plum);color:#fff;padding:9px 16px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:46px 0 30px}
+.hero-grid{display:grid;gap:22px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--green);background:var(--green-soft);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.eyebrow svg{flex:none}
+h1{font-weight:700;font-size:clamp(38px,8.6vw,74px);line-height:1.22;letter-spacing:-.5px}
+html[lang=en] h1{line-height:1.05;letter-spacing:-1.5px}
+h1 .l2{display:block;color:var(--plum)}
+.lede{font-size:19px;color:var(--muted);max-width:33em;margin:20px 0 30px;font-weight:300}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 16px var(--f);padding:14px 24px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--plum);color:#fff;box-shadow:0 10px 24px -12px var(--plum)}
+.btn-p:hover{background:#560A2C}
+.btn-o{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-o:hover{border-color:var(--ink)}
+.btn-wa{background:#1F9D55;color:#fff}
+.btn-wa:hover{background:#178246}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:14px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust b{color:var(--ink);font-weight:600}
+
+/* infinity stage */
+.loop{position:relative;width:100%;max-width:620px;margin-inline:auto}
+.loop svg{width:100%;height:auto;overflow:visible}
+.loop .track{fill:none;stroke:var(--line);stroke-width:2}
+.loop .path{fill:none;stroke:url(#lg);stroke-width:22;stroke-linecap:round;opacity:.95}
+.loop .glow{fill:var(--white);stroke:var(--plum);stroke-width:5}
+.loop .node circle{fill:#fff;stroke:var(--line);stroke-width:2;transition:stroke .4s,fill .4s,r .4s}
+.loop .node text{font:600 21px var(--f);fill:var(--muted);transition:fill .4s}
+.loop .node.on circle{stroke:var(--green);fill:var(--green-soft)}
+.loop .node.on text{fill:var(--ink)}
+.loop .caption{text-align:center;font-size:14px;color:var(--muted);margin-top:14px}
+
+/* section shell */
+section{padding:84px 0}
+.sec-head{display:grid;gap:12px;margin-bottom:40px;max-width:44em}
+.sec-head h2{font-weight:700;font-size:clamp(30px,5.4vw,48px);line-height:1.25}
+html[lang=en] .sec-head h2{line-height:1.1;letter-spacing:-.8px}
+.sec-head p{color:var(--muted);font-weight:300;font-size:18px}
+.tag{font-size:14px;font-weight:600;color:var(--plum)}
+
+/* numbers band */
+.band{background:var(--ink);color:#fff;padding:44px 0}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.num b{display:block;font-size:clamp(34px,6vw,52px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff}
+.num span{font-size:14px;color:#BDB2BA}
+
+/* programs */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:500 15px var(--f);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.progs{display:grid;gap:18px}
+.prog{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;padding:26px;background:#fff;transition:transform .45s var(--ease),opacity .35s,box-shadow .3s,border-color .3s}
+.prog:hover{border-color:#d6ccd2;box-shadow:0 24px 40px -30px #3a1a2a66}
+.prog.hide{display:none}
+.prog.enter{animation:enter .5s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.prog .kind{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.k-coach{background:var(--plum-soft);color:var(--plum)}.k-skills{background:#FFF1DC;color:#8A5200}.k-tech{background:#E6EEFF;color:#1E4AB8}.k-family{background:#FDE8F1;color:#A0235C}.k-ttt{background:var(--green-soft);color:var(--green)}
+.prog h3{font-size:22px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.prog p{color:var(--muted);font-size:15.5px;font-weight:300;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0;font-size:14px;color:var(--ink)}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.meta svg{color:var(--green)}
+.price{font-weight:700;color:var(--plum)}
+.prog .go{align-self:flex-start;font:600 15px var(--f);background:none;border:none;color:var(--plum);cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:0}
+.prog .go svg{transition:transform .25s var(--ease)}
+.prog .go:hover svg{transform:translateX(-4px)}
+html[lang=en] .prog .go svg{transform:scaleX(-1)}
+html[lang=en] .prog .go:hover svg{transform:scaleX(-1) translateX(-4px)}
+.note{font-size:14px;color:var(--muted);margin-top:22px}
+
+/* impact simulator */
+.impact{background:linear-gradient(180deg,var(--mist),#fff)}
+.imp-grid{display:grid;gap:34px;align-items:center}
+.ctrl{margin-bottom:24px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:10px}
+.ctrl label output{font-weight:700;color:var(--plum);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--plum);height:28px}
+.gens{display:flex;gap:8px}
+.gens button{flex:1;font:500 15px var(--f);padding:11px 6px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);transition:background .25s,color .25s}
+.gens button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.total{margin-top:28px;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.total b{display:block;font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--plum);line-height:1.1;font-variant-numeric:tabular-nums}
+.total span{color:var(--muted);font-size:15px}
+.rings{position:relative;aspect-ratio:1;max-width:520px;margin-inline:auto;width:100%}
+.rings svg{width:100%;height:100%}
+.rings .dot{transform-box:fill-box;transform-origin:center;animation:dot .5s var(--ease) both}
+@keyframes dot{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.rings .ring{fill:none;stroke:var(--line);stroke-dasharray:3 6}
+
+/* services */
+.svc-grid{display:grid;gap:26px}
+.svc-list{display:grid;gap:10px}
+.svc-list button{display:flex;align-items:center;gap:14px;text-align:start;font:500 16px var(--f);padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .25s,background .25s,transform .2s var(--ease)}
+.svc-list button i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mist);color:var(--plum);flex:none;font-style:normal;transition:background .25s,color .25s}
+.svc-list button small{display:block;font-size:13px;color:var(--muted);font-weight:300}
+.svc-list button[aria-pressed=true]{border-color:var(--plum);background:var(--plum-soft)}
+.svc-list button[aria-pressed=true] i{background:var(--plum);color:#fff}
+.svc-form{position:sticky;top:96px;border-radius:24px;padding:28px;background:var(--ink);color:#fff}
+.svc-form h3{font-size:24px;font-weight:600;line-height:1.4}
+.svc-form p.d{color:#C8BEC5;font-weight:300;font-size:15px;margin:6px 0 20px}
+.svc-form .fld{display:grid;gap:6px;margin-bottom:14px;font-size:14px;font-weight:500}
+.svc-form input,.svc-form select,.svc-form textarea{font:400 16px var(--f);padding:12px 14px;border-radius:12px;border:1px solid #4a3d4c;background:#2a212d;color:#fff;width:100%}
+.svc-form input::placeholder,.svc-form textarea::placeholder{color:#9a8f99}
+.svc-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc-form .btn{width:100%;justify-content:center;margin-top:6px}
+.svc-form .swap{animation:enter .4s var(--ease)}
+
+/* story */
+.timeline{position:relative;display:grid;gap:0;padding-inline-start:30px}
+.timeline::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--plum),var(--green))}
+.tl{position:relative;padding:0 0 34px}
+.tl::before{content:"";position:absolute;inset-inline-start:-30px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--plum)}
+.tl:nth-child(even)::before{border-color:var(--green)}
+.tl time{font-size:14px;font-weight:600;color:var(--green)}
+.tl h3{font-size:20px;font-weight:600;line-height:1.45;margin:2px 0 4px}
+.tl p{color:var(--muted);font-weight:300;font-size:15.5px;max-width:38em}
+.quote{margin-top:10px;border-radius:24px;padding:30px;background:var(--plum);color:#fff}
+.quote p{font-size:20px;font-weight:300;line-height:1.7}
+.quote cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:#E5C9D5}
+
+/* partners */
+.partners{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:96px;padding:16px;border:1px solid var(--line);border-radius:18px;font-weight:500;font-size:15px;line-height:1.5;color:var(--ink);background:#fff}
+.pt.hl{border-color:var(--green);background:var(--green-soft)}
+
+/* contact */
+.contact{background:var(--mist)}
+.ct-grid{display:grid;gap:26px}
+.cards{display:grid;gap:12px}
+.cc{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none}
+.cc i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--plum-soft);color:var(--plum);flex:none;font-style:normal}
+.cc b{display:block;font-weight:600}
+.cc span{font-size:14px;color:var(--muted)}
+.open-now{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.open-now i{width:8px;height:8px;border-radius:50%}
+.open-now.yes{background:var(--green-soft);color:var(--green)}.open-now.yes i{background:var(--green)}
+.open-now.no{background:#F3ECEF;color:var(--muted)}.open-now.no i{background:#B9AEB4}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:360px;display:flex;flex-direction:column;background:#fff}
+.map iframe{border:0;width:100%;flex:1;min-height:320px}
+.map a{display:block;text-align:center;padding:14px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);transition:background .2s,color .2s}
+.social a:hover{background:var(--ink);color:#fff}
+
+footer{background:var(--ink);color:#BDB2BA;padding:44px 0 90px;font-size:14px}
+.ft{display:grid;gap:20px;align-items:center}
+.ft img{height:38px;width:auto}
+
+.fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1F9D55;color:#fff;box-shadow:0 14px 30px -10px #1F9D55;text-decoration:none;transition:transform .2s var(--ease)}
+.fab:hover{transform:scale(1.06)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:720px){
+  .progs{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:repeat(4,1fr)}
+  .partners{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:980px){
+  nav.main{display:flex}.bar-end{margin-inline-start:0}.cta-s{display:inline-block}
+  .hero{padding:70px 0 40px}
+  .hero-grid{grid-template-columns:1.05fr 1fr;gap:40px}
+  .progs{grid-template-columns:repeat(3,1fr)}
+  .imp-grid,.ct-grid{grid-template-columns:1fr 1fr;gap:60px}
+  .svc-grid{grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+  .story-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
+  .story-grid .partners{grid-template-columns:repeat(2,1fr)}
+  .ft{grid-template-columns:auto 1fr auto}
+  footer{padding-bottom:44px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo" data-t="demo">نموذج تجريبي مقترح لمركز استدامة للتدريب. غير منشور رسمياً.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="مركز استدامة للتدريب"><img src="logo.png" alt="مركز استدامة للتدريب" width="65" height="46"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#programs" data-t="nProg">البرامج</a>
+      <a href="#impact" data-t="nImpact">أثرك</a>
+      <a href="#services" data-t="nSvc">خدمات المدربين</a>
+      <a href="#story" data-t="nStory">قصتنا</a>
+      <a href="#contact" data-t="nContact">تواصل</a>
+    </nav>
+    <div class="bar-end">
+      <button class="lang" id="lang" type="button">English</button>
+      <a class="cta-s" href="#programs" data-t="ctaS">سجّل في برنامج</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.5 6.7 18.4l1.2-6L3.4 8.3l6-.7z"/></svg><span data-t="eyebrow">معتمد من وزارة التربية والتعليم العالي – قطر</span></span>
+      <h1><span data-t="h1a">نُعِدّ المدرّب…</span><span class="l2" data-t="h1b">الذي يُعِدّ غيره.</span></h1>
+      <p class="lede" data-t="lede">في استدامة، لا يتوقف التدريب عندك. نؤهّلك بمهارات حقيقية وشهادات معتمدة، لتنقل أثرك إلى فريقك ومؤسستك ومجتمعك. هكذا تصبح المعرفة مستدامة.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#programs" data-t="cta1">استكشف البرامج القادمة</a>
+        <a class="btn btn-o" href="#impact" data-t="cta2">احسب أثرك</a>
+      </div>
+      <div class="trust">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span data-t="t1">بالتعاون مع الاتحاد الدولي للكوتشينج – فرع الدوحة</span></span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span data-t="t2">على كورنيش الدوحة</span></span>
+      </div>
+    </div>
+    <div class="loop" aria-hidden="true">
+      <svg viewBox="0 -10 640 370">
+        <defs>
+          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#6C0D37"/><stop offset=".48" stop-color="#9b2a5a"/><stop offset=".52" stop-color="#1a9a5c"/><stop offset="1" stop-color="#007E43"/></linearGradient>
+        </defs>
+        <path class="track" d="M320 170 C400 40 600 40 600 170 C600 300 400 300 320 170 C240 40 40 40 40 170 C40 300 240 300 320 170Z"/>
+        <path class="path" id="inf" d="M320 170 C400 40 600 40 600 170 C600 300 400 300 320 170 C240 40 40 40 40 170 C40 300 240 300 320 170Z"/>
+        <g class="node" data-at="0.07"><circle cx="0" cy="0" r="12"/><text x="0" y="-26" text-anchor="middle" data-t="s1">تتعلّم</text></g>
+        <g class="node" data-at="0.32"><circle cx="0" cy="0" r="12"/><text x="0" y="46" text-anchor="middle" data-t="s2">تُتقن</text></g>
+        <g class="node" data-at="0.57"><circle cx="0" cy="0" r="12"/><text x="0" y="-26" text-anchor="middle" data-t="s3">تُدرّب</text></g>
+        <g class="node" data-at="0.82"><circle cx="0" cy="0" r="12"/><text x="0" y="46" text-anchor="middle" data-t="s4">تُلهِم غيرك</text></g>
+        <circle class="glow" id="runner" r="13" cx="320" cy="170"/>
+      </svg>
+      <p class="caption" data-t="loopCap">رؤيتنا: إعداد كوادر مستدامة لتأهيل كوادر أخرى</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="band">
+  <div class="wrap nums">
+    <div class="num"><b data-count="4300" data-suffix="+">0</b><span data-t="n1">متابع يتعلّم معنا على إنستغرام</span></div>
+    <div class="num"><b data-count="650" data-suffix="+">0</b><span data-t="n2">منشور ومحتوى تدريبي مجاني</span></div>
+    <div class="num"><b data-count="3" data-suffix="+">0</b><span data-t="n3">دفعات من برنامج استدامة لإعداد المدربين</span></div>
+    <div class="num"><b data-count="12" data-suffix="">0</b><span data-t="n4">ساعة يومياً، من 9 صباحاً إلى 9 مساءً</span></div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag" data-t="pTag">البرامج القادمة</span><h2 data-t="pH">اختر الخطوة التالية في مسارك.</h2><p data-t="pP">برامج يقدّمها خبراء معتمدون، حضورياً على الكورنيش أو عن بُعد. سجّل اهتمامك وسيتواصل معك فريقنا بالتفاصيل والمواعيد.</p></div>
+    <div class="filters" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true" data-t="fAll">الكل</button>
+      <button type="button" data-f="coach" aria-pressed="false" data-t="fCoach">كوتشينج</button>
+      <button type="button" data-f="ttt" aria-pressed="false" data-t="fTtt">إعداد المدربين</button>
+      <button type="button" data-f="skills" aria-pressed="false" data-t="fSkills">مهارات</button>
+      <button type="button" data-f="tech" aria-pressed="false" data-t="fTech">تقنية</button>
+      <button type="button" data-f="family" aria-pressed="false" data-t="fFamily">الأسرة</button>
+    </div>
+    <div class="progs" id="progs"></div>
+    <p class="note" data-t="pNote">المواعيد تُعلن أولاً على حساباتنا. سجّل اهتمامك ليصلك الموعد قبل الجميع.</p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="wrap imp-grid">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:28px"><span class="tag" data-t="iTag">حاسبة الأثر</span><h2 data-t="iH">مدرّب واحد… كم شخصاً يصل أثره؟</h2><p data-t="iP">هذه فكرة استدامة باختصار. عندما تتدرّب لتُدرّب، يتضاعف أثرك جيلاً بعد جيل. جرّب بنفسك.</p></div>
+      <div class="ctrl"><label for="per"><span data-t="iPer">كل مدرّب يدرّب</span><output id="perOut">10</output></label><input type="range" id="per" min="3" max="20" value="10"></div>
+      <div class="ctrl"><label><span data-t="iGen">عدد الأجيال</span></label>
+        <div class="gens" id="gens" role="group">
+          <button type="button" data-g="1" aria-pressed="false" data-t="g1">جيل</button>
+          <button type="button" data-g="2" aria-pressed="false" data-t="g2">جيلان</button>
+          <button type="button" data-g="3" aria-pressed="true" data-t="g3">3 أجيال</button>
+          <button type="button" data-g="4" aria-pressed="false" data-t="g4">4 أجيال</button>
+        </div></div>
+      <div class="total"><b id="total">0</b><span data-t="iTotal">شخص يصله أثر تدريبك</span></div>
+    </div>
+    <div class="rings" aria-hidden="true"><svg id="rings" viewBox="-260 -260 520 520"></svg></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag" data-t="sTag">خدمات المدربين والجهات</span><h2 data-t="sH">اعتماد، عضوية، وقاعات تدريب. كل ذلك من مكان واحد.</h2><p data-t="sP">اختر الخدمة، أكمل البيانات المختصرة، ويصلنا طلبك فوراً عبر واتساب.</p></div>
+    <div class="svc-grid">
+      <div class="svc-list" id="svcList"></div>
+      <form class="svc-form" id="svcForm" novalidate>
+        <div id="svcBody"></div>
+        <button class="btn btn-wa" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="send">أرسل الطلب عبر واتساب</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" style="background:var(--mist)">
+  <div class="wrap story-grid">
+    <div>
+      <div class="sec-head reveal"><span class="tag" data-t="stTag">قصتنا</span><h2 data-t="stH">فريق آمن بأن التدريب رسالة.</h2><p data-t="stP">نحن فريق آمن بالتغيير عبر تعزيز مهارات الأفراد وقدراتهم، وبأن التدريب من أهم وسائل التغيير في الفرد والمجتمع. ومن خلال برنامج استدامة للتدريب الاحترافي انطلقنا لتحقيق رؤيتنا.</p></div>
+      <div class="timeline reveal">
+        <div class="tl"><time data-t="y1">2022</time><h3 data-t="y1h">انطلاق مركز استدامة للتدريب</h3><p data-t="y1p">بدأنا برؤية واضحة: إعداد كوادر مستدامة لتأهيل كوادر أخرى.</p></div>
+        <div class="tl"><time data-t="y2">2024</time><h3 data-t="y2h">الدفعة الثالثة من برنامج استدامة</h3><p data-t="y2p">جلسات تطبيقية متخصصة، منها التدريب على الظهور الإعلامي مع الإعلامية مروة صالح.</p></div>
+        <div class="tl"><time data-t="y3">نوفمبر 2026</time><h3 data-t="y3h">تعاون مع الاتحاد الدولي للكوتشينج – فرع الدوحة</h3><p data-t="y3p">لدعم ثقافة الكوتشينج الاحترافي وتقديم برامج وفق المعايير المهنية الدولية.</p></div>
+        <div class="tl"><time data-t="y4">ديسمبر 2026</time><h3 data-t="y4h">شراكة مع مركز شريك التدريب الدولي – سلطنة عُمان</h3><p data-t="y4p">خطوة نحو مزيد من التعاون لتطوير مهنة الكوتشينج في المنطقة.</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="quote"><p data-t="qText">مركز احترافي في تعامله، وشفاف في تفاصيل كل برنامج، وتواصله ممتاز ومحفّز. وموقعه حيوي وسهل الوصول على الكورنيش.</p><cite data-t="qCite">من مراجعات مركز استدامة على خرائط Google</cite></div>
+      <div class="sec-head" style="margin:44px 0 18px"><span class="tag" data-t="paTag">شركاؤنا ومن تعاملنا معهم</span></div>
+      <div class="partners">
+        <div class="pt hl" data-t="pa1">الاتحاد الدولي للكوتشينج – فرع الدوحة</div>
+        <div class="pt hl" data-t="pa2">مركز شريك التدريب الدولي – عُمان</div>
+        <div class="pt" data-t="pa3">جامعة قطر</div>
+        <div class="pt" data-t="pa4">كلية المجتمع في قطر</div>
+        <div class="pt" data-t="pa5">الهلال الأحمر القطري</div>
+        <div class="pt" data-t="pa6">وزارة الثقافة</div>
+        <div class="pt" data-t="pa7">وزارة التنمية الإدارية والعمل والشؤون الاجتماعية</div>
+        <div class="pt" data-t="pa8">وزارة التربية والتعليم العالي (اعتماد)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" style="background:#fff">
+  <div class="wrap ct-grid">
+    <div>
+      <div class="sec-head reveal"><span class="tag" data-t="cTag">زورونا</span><h2 data-t="cH">على كورنيش الدوحة، بانتظارك.</h2><p data-t="cP">تواصل معنا بالطريقة التي تناسبك. الرد الأسرع عبر واتساب.</p></div>
+      <div class="cards">
+        <a class="cc" href="https://wa.me/97433350520" target="_blank" rel="noopener"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></i><div><b data-t="cWa">واتساب</b><span dir="ltr">+974 3335 0520</span></div></a>
+        <a class="cc" href="tel:+97440476348"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></i><div><b data-t="cPhone">هاتف المركز</b><span dir="ltr">+974 4047 6348</span></div></a>
+        <a class="cc" href="mailto:Estidamaqa@gmail.com"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><div><b data-t="cMail">البريد الإلكتروني</b><span>Estidamaqa@gmail.com</span></div></a>
+        <div class="cc"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><div><b><span data-t="cHours">يومياً من 9 صباحاً إلى 9 مساءً</span></b><span class="open-now" id="openNow"><i></i><span></span></span></div></div>
+      </div>
+      <div class="social">
+        <a href="https://instagram.com/estidamaqa" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://x.com/estidamaqa" target="_blank" rel="noopener" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg></a>
+        <a href="https://tiktok.com/@estidama" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.6A8 8 0 0 0 21 10V6.6A4.6 4.6 0 0 1 16.6 2z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=100079335102721" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.8.5-1 1-1h3V1h-4c-3.3 0-5 2.2-5 5v2H6v4h3v11h5V12h3.3l.7-4z"/></svg></a>
+        <a href="https://snapchat.com/t/6Uir5bsnS" target="_blank" rel="noopener" aria-label="Snapchat"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 0 5.5 2.3 5.5 5.6v2.6c.6.2 1.4-.1 1.9.4.4.5-.2 1.1-1.5 1.6.3 1.6 2 3.3 3.6 3.6.2.6-.7 1.1-2.2 1.3-.2.6-.1 1.3-.7 1.4-.8.1-1.7-.4-2.9 0-1 .4-1.9 1.5-3.7 1.5s-2.7-1.1-3.7-1.5c-1.2-.4-2.1.1-2.9 0-.6-.1-.5-.8-.7-1.4-1.5-.2-2.4-.7-2.2-1.3 1.6-.3 3.3-2 3.6-3.6-1.3-.5-1.9-1.1-1.5-1.6.5-.5 1.3-.2 1.9-.4V7.6C6.5 4.3 9 2 12 2z"/></svg></a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe src="https://maps.google.com/maps?q=25.3244382,51.5249408&amp;z=16&amp;output=embed" loading="lazy" title="Estidama Training Center map" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJzXqdSgDFRT4R7cDbBRGOiuo" target="_blank" rel="noopener" data-t="dir">الاتجاهات عبر خرائط Google</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <img src="logo-white.png" alt="Estidama Training Center" width="259" height="38">
+    <p data-t="foot">© 2026 مركز استدامة للتدريب. الدوحة، قطر.</p>
+    <p dir="ltr">8GFF+QXG, Corniche, Doha</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/97433350520" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+const WA='https://wa.me/97433350520';
+const EN={demo:"Concept preview proposed for Estidama Training Center. Not officially live.",
+nProg:"Programs",nImpact:"Your impact",nSvc:"Trainer services",nStory:"Our story",nContact:"Contact",ctaS:"Join a program",
+eyebrow:"Accredited by Qatar's Ministry of Education and Higher Education",h1a:"We prepare the trainer…",h1b:"who prepares others.",
+lede:"At Estidama, training doesn't stop with you. We equip you with real skills and recognised credentials, so your impact reaches your team, your organisation and your community. That's how knowledge becomes sustainable.",
+cta1:"Explore upcoming programs",cta2:"Calculate your impact",t1:"In collaboration with ICF Doha Chapter",t2:"On the Doha Corniche",
+s1:"Learn",s2:"Master",s3:"Train",s4:"Inspire others",loopCap:"Our vision: sustainable talent that develops more talent",
+n1:"followers learning with us on Instagram",n2:"posts of free training content",n3:"cohorts of the Estidama train-the-trainer program",n4:"hours a day, 9 AM to 9 PM",
+pTag:"Upcoming programs",pH:"Choose the next step in your path.",pP:"Programs led by accredited experts, in person on the Corniche or online. Register your interest and our team will send you the details and dates.",
+fAll:"All",fCoach:"Coaching",fTtt:"Train the trainer",fSkills:"Skills",fTech:"Technology",fFamily:"Family",
+pNote:"Dates are announced first on our social accounts. Register your interest to hear before everyone else.",
+iTag:"Impact calculator",iH:"One trainer… how many people does their impact reach?",iP:"This is Estidama in one idea. When you train to train others, your impact multiplies generation after generation. Try it yourself.",
+iPer:"Each trainer trains",iGen:"Generations",g1:"1",g2:"2",g3:"3",g4:"4",iTotal:"people reached by your training",
+sTag:"Services for trainers and organisations",sH:"Accreditation, membership and training halls. All in one place.",sP:"Pick a service, fill in a few details, and your request reaches us instantly on WhatsApp.",
+send:"Send request on WhatsApp",stTag:"Our story",stH:"A team that believes training is a mission.",
+stP:"We are a team that believes in change through building people's skills and abilities, and that training is one of the most powerful ways to change individuals and society. We set out to achieve our vision through the Estidama Professional Training program.",
+y1:"2022",y1h:"Estidama Training Center launches",y1p:"With one clear vision: sustainable talent that develops more talent.",
+y2:"2024",y2h:"Third cohort of the Estidama program",y2p:"Hands-on specialist sessions, including media-appearance training with broadcaster Marwa Saleh.",
+y3:"November 2026",y3h:"Collaboration with ICF Doha Chapter",y3p:"To support professional coaching culture and deliver programs to international professional standards.",
+y4:"December 2026",y4h:"Partnership with Shareek International Training Center, Oman",y4p:"A step toward deeper collaboration to grow the coaching profession in the region.",
+qText:"A highly professional centre, transparent about the details of every program, with excellent, motivating communication. And a lively, easy-to-reach location on the Corniche.",qCite:"From Estidama's reviews on Google Maps",
+paTag:"Partners and organisations we've worked with",pa1:"ICF Doha Chapter",pa2:"Shareek International Training Center, Oman",pa3:"Qatar University",pa4:"Community College of Qatar",pa5:"Qatar Red Crescent",pa6:"Ministry of Culture",pa7:"Ministry of Administrative Development, Labour & Social Affairs",pa8:"Ministry of Education & Higher Education (accreditation)",
+cTag:"Visit us",cH:"On the Doha Corniche, ready for you.",cP:"Reach us however suits you. WhatsApp gets the fastest reply.",cWa:"WhatsApp",cPhone:"Centre phone",cMail:"Email",cHours:"Daily, 9 AM to 9 PM",
+dir:"Get directions in Google Maps",foot:"© 2026 Estidama Training Center. Doha, Qatar.",openYes:"Open now",openNo:"Closed now · opens 9 AM",
+regInterest:"Register interest",price:"Price",mode:"Format",trainer:"Trainer",inPerson:"In person",remote:"Online",workshop:"Workshop",cohort:"Cohort-based",
+msgProg:"Hello Estidama, I'd like to register my interest in:",name:"Full name",namePh:"Your name",org:"Organisation (optional)",orgPh:"Where you work",details:"Details",detailsPh:"Anything we should know",
+date:"Preferred date",people:"Attendees",dur:"Duration",half:"Half day",full:"Full day",multi:"Several days",specialty:"Specialty / title",specialtyPh:"e.g. Leadership, Coaching",
+msgSvc:"Hello Estidama, I'd like to request:",errName:"Please add your name."};
+const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);
+Object.assign(AR,{openYes:"مفتوح الآن",openNo:"مغلق الآن · نفتح 9 صباحاً",regInterest:"سجّل اهتمامك",price:"الرسوم",mode:"النمط",trainer:"المدرب",inPerson:"حضوري",remote:"عن بُعد",workshop:"ورشة عمل",cohort:"دفعة تدريبية",
+msgProg:"مرحباً استدامة، أرغب في تسجيل اهتمامي في:",name:"الاسم الكامل",namePh:"اسمك",org:"جهة العمل (اختياري)",orgPh:"أين تعمل",details:"تفاصيل",detailsPh:"أي معلومة تود إضافتها",
+date:"التاريخ المفضل",people:"عدد الحضور",dur:"المدة",half:"نصف يوم",full:"يوم كامل",multi:"عدة أيام",specialty:"التخصص / المسمى",specialtyPh:"مثال: القيادة، الكوتشينج",
+msgSvc:"مرحباً استدامة، أرغب في طلب:",errName:"يرجى كتابة الاسم."});
+let L='ar';const T=k=>(L==='ar'?AR:EN)[k]||k;
+
+/* ---------- programs ---------- */
+const PROGS=[
+ {k:'coach',kindAr:'كوتشينج',kindEn:'Coaching',ar:'برنامج الكوتش المحترف ACC',en:'ACC Professional Coach Program',
+  dAr:'تأهيل وفق كفاءات الاتحاد الدولي للكوتشينج (ICF)، مع تطبيق على جلسات فعلية ومراجعة للأداء، لبناء أساس مهني واضح في الكوتشينج.',
+  dEn:'Training built on the International Coaching Federation (ICF) competencies, with real practice sessions and performance review, for a solid professional foundation in coaching.',
+  mode:'inPerson',price:'13,000',tAr:'',tEn:''},
+ {k:'ttt',kindAr:'إعداد المدربين',kindEn:'Train the trainer',ar:'برنامج استدامة للتدريب الاحترافي',en:'Estidama Professional Training Program',
+  dAr:'برنامجنا الأساسي لإعداد المدربين: جلسات تطبيقية تشمل مهارات التقديم، والظهور الإعلامي، وتصميم الحقائب التدريبية. الدفعة القادمة قريباً.',
+  dEn:'Our flagship train-the-trainer program: hands-on sessions covering delivery, media appearance and training-material design. Next cohort coming soon.',
+  mode:'cohort',price:'',tAr:'',tEn:''},
+ {k:'tech',kindAr:'تقنية',kindEn:'Technology',ar:'أساسيات الذكاء الاصطناعي – المستوى التأسيسي',en:'AI Fundamentals – Foundation Level',
+  dAr:'تعلّم كتابة الأوامر الدقيقة، والبحث وتحليل المعلومات، وإنشاء المحتوى والصور، وإعداد العروض والمستندات.',
+  dEn:'Learn to write precise prompts, research and analyse information, create content and images, and build presentations and documents.',
+  mode:'remote',price:'',tAr:'د. عيسى الحر',tEn:'Dr. Issa Al-Hurr'},
+ {k:'skills',kindAr:'مهارات',kindEn:'Skills',ar:'ورشة الثقة في الإلقاء',en:'Confident Public Speaking Workshop',
+  dAr:'المشاعر طبيعية، لكن الثقة في الإلقاء مهارة تُدرَّب وتُصقل. نحوّل رهبة الكلمة إلى حضور يفرض نفسه.',
+  dEn:'Nerves are natural, but confident speaking is a skill you can train. Turn stage fright into real presence.',
+  mode:'workshop',price:'',tAr:'الخبيرة رشيدة مزكاني',tEn:'Rashida Mazkani'},
+ {k:'family',kindAr:'الأسرة',kindEn:'Family',ar:'أبناؤك مصدر التأثير',en:'Raising Teens Who Influence',
+  dAr:'مع بداية المراهقة تتسع دائرة المؤثرات في حياة الأبناء. برنامج يساعد الأسرة على تمكين أبنائها من التأثير الإيجابي بدل التأثّر.',
+  dEn:'As adolescence begins, more voices shape your children. A program that helps families empower teens to influence positively, not just be influenced.',
+  mode:'workshop',price:'',tAr:'',tEn:''},
+ {k:'coach',kindAr:'كوتشينج',kindEn:'Coaching',ar:'جلسة كوتشينج فردية',en:'One-to-one Coaching Session',
+  dAr:'جلسة خاصة مع كوتش معتمد لتحديد أهدافك المهنية أو الشخصية ووضع خطة عملية لتحقيقها.',
+  dEn:'A private session with an accredited coach to define your professional or personal goals and build a practical plan.',
+  mode:'inPerson',price:'',tAr:'',tEn:''}
+];
+const ICONS={mode:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+trainer:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>',
+arrow:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'};
+let filter='all';
+function renderProgs(anim){const box=document.getElementById('progs');box.innerHTML='';
+PROGS.forEach((p,i)=>{if(filter!=='all'&&p.k!==filter)return;const el=document.createElement('article');el.className='prog'+(anim?' enter':'');el.style.animationDelay=(anim?i*60:0)+'ms';
+const t=L==='ar'?p.tAr:p.tEn;
+el.innerHTML='<span class="kind k-'+p.k+'">'+(L==='ar'?p.kindAr:p.kindEn)+'</span><h3>'+(L==='ar'?p.ar:p.en)+'</h3><p>'+(L==='ar'?p.dAr:p.dEn)+'</p>'+
+'<div class="meta"><span>'+ICONS.mode+T(p.mode)+'</span>'+(t?'<span>'+ICONS.trainer+t+'</span>':'')+(p.price?'<span class="price">'+p.price+(L==='ar'?' ر.ق':' QAR')+'</span>':'')+'</div>'+
+'<button class="go" type="button">'+T('regInterest')+ICONS.arrow+'</button>';
+el.querySelector('.go').onclick=()=>window.open(WA+'?text='+encodeURIComponent(T('msgProg')+'\n'+(L==='ar'?p.ar:p.en)),'_blank','noopener');box.appendChild(el)})}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));renderProgs(true)});
+
+/* ---------- services ---------- */
+const SVCS=[
+ {id:'trainer',ar:['طلب اعتماد مدرب','للمدربين الراغبين في الاعتماد من استدامة'],en:['Trainer accreditation','For trainers seeking Estidama accreditation'],icon:'★',fields:['name','specialty','details']},
+ {id:'material',ar:['اعتماد مادة تدريبية','اعتماد الحقائب والمواد التدريبية'],en:['Training-material accreditation','Accreditation for training kits and materials'],icon:'▤',fields:['name','specialty','details']},
+ {id:'program',ar:['اعتماد برنامج أو مبادرة','للجهات والمبادرات التدريبية'],en:['Program or initiative accreditation','For organisations and training initiatives'],icon:'◎',fields:['name','org','details']},
+ {id:'member',ar:['عضوية استدامة','انضم لمجتمع المدربين المعتمدين'],en:['Estidama membership','Join our community of accredited trainers'],icon:'∞',fields:['name','specialty']},
+ {id:'renew',ar:['تجديد بطاقة المدرب','تجديد بطاقة المدرب المعتمد من استدامة'],en:['Renew trainer card','Renew your Estidama trainer card'],icon:'↻',fields:['name']},
+ {id:'hall',ar:['حجز قاعة تدريبية','قاعات مجهّزة على كورنيش الدوحة'],en:['Book a training hall','Equipped halls on the Doha Corniche'],icon:'▦',fields:['name','org','date','people','dur']}
+];
+let svc=SVCS[0];
+function field(f){const lab=T(f==='people'?'people':f==='dur'?'dur':f);
+if(f==='dur')return '<label class="fld"><span>'+lab+'</span><select data-f="dur"><option>'+T('half')+'</option><option>'+T('full')+'</option><option>'+T('multi')+'</option></select></label>';
+if(f==='date')return '<label class="fld"><span>'+lab+'</span><input type="date" data-f="date"></label>';
+if(f==='people')return '<label class="fld"><span>'+lab+'</span><input type="number" min="1" max="200" value="20" data-f="people"></label>';
+if(f==='details')return '<label class="fld"><span>'+lab+'</span><textarea rows="3" data-f="details" placeholder="'+T('detailsPh')+'"></textarea></label>';
+return '<label class="fld"><span>'+lab+'</span><input type="text" data-f="'+f+'" placeholder="'+T(f+'Ph')+'"></label>'}
+function renderSvc(anim){const list=document.getElementById('svcList');list.innerHTML='';
+SVCS.forEach(s=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',s===svc?'true':'false');const x=L==='ar'?s.ar:s.en;
+b.innerHTML='<i aria-hidden="true">'+s.icon+'</i><span>'+x[0]+'<small>'+x[1]+'</small></span>';b.onclick=()=>{svc=s;renderSvc(true)};list.appendChild(b)});
+const x=L==='ar'?svc.ar:svc.en,fs=svc.fields,body=document.getElementById('svcBody');
+let html='<h3>'+x[0]+'</h3><p class="d">'+x[1]+'</p>';
+const small=fs.filter(f=>['date','people','dur'].includes(f));
+fs.filter(f=>!small.includes(f)).forEach(f=>html+=field(f));
+if(small.length){html+='<div class="row">'+small.slice(0,2).map(field).join('')+'</div>'+(small[2]?field(small[2]):'')}
+html+='<p class="err" style="color:#ffb3b3;font-size:14px;min-height:1em"></p>';
+body.innerHTML='<div class="'+(anim?'swap':'')+'">'+html+'</div>'}
+document.getElementById('svcForm').onsubmit=e=>{e.preventDefault();const v={};document.querySelectorAll('#svcBody [data-f]').forEach(i=>v[i.dataset.f]=i.value.trim());
+if(!v.name){document.querySelector('#svcBody .err').textContent=T('errName');return}
+const x=L==='ar'?svc.ar:svc.en;const lines=[T('msgSvc')+' '+x[0]];
+Object.entries(v).forEach(([k,val])=>{if(val)lines.push(T(k)+': '+val)});
+window.open(WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')};
+
+/* ---------- infinity runner ---------- */
+const path=document.getElementById('inf'),runner=document.getElementById('runner'),len=path.getTotalLength();
+const nodes=[...document.querySelectorAll('.loop .node')];
+nodes.forEach(n=>{const p=path.getPointAtLength(len*parseFloat(n.dataset.at));n.setAttribute('transform','translate('+p.x+' '+p.y+')')});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+path.style.strokeDasharray=len;path.style.strokeDashoffset=reduce?0:len;
+if(!reduce){path.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:2200,easing:'cubic-bezier(.6,.1,.2,1)',fill:'forwards'})}
+let t0=null;function step(ts){if(!t0)t0=ts;const f=((ts-t0)/9000)%1;const p=path.getPointAtLength(len*f);runner.setAttribute('cx',p.x);runner.setAttribute('cy',p.y);
+nodes.forEach(n=>{const a=parseFloat(n.dataset.at);const d=(f-a+1)%1;n.classList.toggle('on',d<.22)});requestAnimationFrame(step)}
+if(!reduce)setTimeout(()=>requestAnimationFrame(step),1600);else nodes.forEach(n=>n.classList.add('on'));
+
+/* ---------- impact rings ---------- */
+const per=document.getElementById('per'),perOut=document.getElementById('perOut'),totalEl=document.getElementById('total'),svg=document.getElementById('rings');
+let gens=3,shown=0;
+function fmt(n){return new Intl.NumberFormat('en-US').format(n)}
+function countTo(el,to,dur){const from=shown;const st=performance.now();if(reduce){el.textContent=fmt(to);shown=to;return}
+function f(now){const k=Math.min(1,(now-st)/dur);const e=1-Math.pow(1-k,3);const v=Math.round(from+(to-from)*e);el.textContent=fmt(v);if(k<1)requestAnimationFrame(f);else shown=to}requestAnimationFrame(f)}
+function drawRings(){const n=+per.value;perOut.textContent=fmt(n);let total=0,html='';const R=[0,70,135,195,245],cols=['#6C0D37','#8F2357','#2C9A63','#007E43'];
+html+='<circle cx="0" cy="0" r="22" fill="#6C0D37"/><text x="0" y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Readex Pro">'+(L==='ar'?'أنت':'You')+'</text>';
+for(let g=1;g<=gens;g++){const count=Math.pow(n,g);total+=count;const vis=Math.min(count,[0,20,70,130,180][g]);
+html+='<circle class="ring" r="'+R[g]+'"/>';
+for(let i=0;i<vis;i++){const a=(i/vis)*Math.PI*2+g*.3;const x=Math.cos(a)*R[g],y=Math.sin(a)*R[g];const r=[0,9,5.5,4,3][g];
+html+='<circle class="dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+cols[g-1]+'" style="animation-delay:'+(g*180+i*(500/vis)).toFixed(0)+'ms"/>'}}
+svg.innerHTML=html;countTo(totalEl,total,900)}
+per.addEventListener('input',drawRings);
+document.querySelectorAll('#gens button').forEach(b=>b.onclick=()=>{gens=+b.dataset.g;document.querySelectorAll('#gens button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawRings()});
+
+/* ---------- open now (Doha 9–21) ---------- */
+function openNow(){const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Qatar'}).format(new Date());const o=h>=9&&h<21;
+const el=document.getElementById('openNow');el.className='open-now '+(o?'yes':'no');el.querySelector('span').textContent=T(o?'openYes':'openNo')}
+setInterval(openNow,60000);
+
+/* ---------- count-up band + reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+if(el.dataset.count){const to=+el.dataset.count,suf=el.dataset.suffix||'';const st=performance.now();
+(function f(now){const k=Math.min(1,(now-st)/1400),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=fmt(v)+suf;if(k<1&&!reduce)requestAnimationFrame(f);else el.textContent=fmt(to)+suf})(st)}
+else el.classList.add('in');if(el.id==='impact-anchor')drawRings()}),{threshold:.25});
+document.querySelectorAll('[data-count],.reveal').forEach(el=>io.observe(el));
+const ringIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){ringIO.disconnect();drawRings()}},{threshold:.3});ringIO.observe(svg);
+
+/* ---------- language ---------- */
+function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>{const v=(l==='ar'?AR:EN)[e.dataset.t];if(v)e.textContent=v});
+document.getElementById('lang').textContent=l==='ar'?'English':'العربية';
+document.title=l==='ar'?'مركز استدامة للتدريب | Estidama Training Center – Doha':'Estidama Training Center | Doha, Qatar';
+renderProgs(false);renderSvc(false);openNow();document.querySelectorAll('[data-count]').forEach(el=>{if(el.textContent!=='0')el.textContent=fmt(+el.dataset.count)+(el.dataset.suffix||'')});
+if(svg.innerHTML){shown=0;drawRings()}}
+document.getElementById('lang').onclick=()=>setLang(L==='ar'?'en':'ar');
+renderProgs(false);renderSvc(false);openNow();
+</script>
+</body>
+</html>
