@@ -120,10 +120,51 @@ html[dir=rtl] .feat h2{line-height:1.3}
 .mapbox:hover img{transform:scale(1.03)}
 .map-go{display:block;text-align:center;padding:14px;font-weight:600;background:var(--ink);color:var(--bg,var(--paper,#fff))}
 .osm{position:absolute;right:6px;bottom:54px;font-size:10px;background:#fffc;color:#333;padding:1px 5px;border-radius:3px}
-</style></head><body>
+</style>
+<style id="mk-css">
+header .bar>div:has(#mkBtn){display:flex;align-items:center;flex:none;flex-wrap:nowrap}
+header .bar:has(#mkBtn)>a:first-child{min-width:0}
+header .bar:has(#mkBtn){height:auto;min-height:62px;padding-block:6px}
+.mk-foot>:last-child:nth-child(odd){grid-column:1/-1}
+.mk-btn{--mk-bb:#7FE0C2;--mk-bt:#2B1B4E;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:inherit;font-weight:600;font-size:14px;line-height:1;background:var(--mk-bb);color:var(--mk-bt);border:0;border-radius:999px;padding:10px 14px;cursor:pointer;margin-inline-start:8px;vertical-align:middle}
+.mk-btn svg{flex:none}
+@media(max-width:520px){header .call-top{display:none}}
+.mk-sheet{--mk-bg:#2B1B4E;--mk-ink:#FFFFFF;--mk-acc:#7FE0C2;position:fixed;inset:0;z-index:1000;background:var(--mk-bg);color:var(--mk-ink);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.mk-sheet.mk-on{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
+.mk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:0 20px;flex:none}
+.mk-top b{font-size:17px;letter-spacing:.3px}
+.mk-x{width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mk-ink) 30%,transparent);background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.mk-sheet nav{display:grid;align-content:start;padding:4px 20px 14px;flex:1}
+.mk-sheet nav a{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:inherit;padding:14px 2px;border-bottom:1px solid color-mix(in srgb,var(--mk-ink) 14%,transparent);font-size:23px;font-weight:600;line-height:1.3;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.mk-sheet.mk-on nav a{opacity:1;transform:none}
+.mk-sheet nav a.on::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--mk-acc);flex:none}
+.mk-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 30px;flex:none}
+.mk-foot a,.mk-foot button{display:inline-flex;justify-content:center;align-items:center;gap:8px;font-family:inherit;font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 12px;cursor:pointer;border:1px solid color-mix(in srgb,var(--mk-ink) 35%,transparent);background:none;color:inherit}
+.mk-foot .mk-main{background:var(--mk-ink);color:var(--mk-bg);border-color:transparent}
+body.mk-lock{overflow:hidden}
+#faq,#visit,#services,#reviews,#book{scroll-margin-top:64px}
+.mk-faq{display:grid;gap:10px;max-width:820px}
+.mk-faq{--mk-bg:#2B1B4E}.mk-faq details{background:color-mix(in srgb,var(--mk-bg) 5%,#fff);border:1px solid color-mix(in srgb,var(--mk-bg) 16%,transparent);border-radius:16px;padding:0 18px}
+.mk-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;font-weight:600;font-size:17px;line-height:1.4}
+.mk-faq summary::-webkit-details-marker{display:none}
+.mk-faq summary::after{content:"+";font-size:24px;font-weight:400;line-height:1;flex:none;transition:transform .25s}
+.mk-faq details[open] summary::after{transform:rotate(45deg)}
+.mk-faq details p{padding:0 0 18px;line-height:1.65;opacity:.85}
+.mk-faq-sub{margin:-6px 0 22px;opacity:.75}
+.mk-hours{--mk-acc2:#2B1B4E;display:grid;gap:8px;width:100%}
+.mk-now{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.mk-now i{width:9px;height:9px;border-radius:50%;background:#1F9D55;box-shadow:0 0 0 4px #1f9d5530}
+.mk-now.off i{background:#B23A3A;box-shadow:0 0 0 4px #b23a3a30}
+.mk-hours table{border-collapse:collapse;width:100%;max-width:360px;font-size:15px}
+.mk-hours td{padding:4px 0;vertical-align:top}
+.mk-hours td+td{text-align:end;padding-inline-start:16px;white-space:nowrap}
+.mk-hours tr.today td{font-weight:700}
+.mk-hours tr.today td:first-child::after{content:" \2022";color:var(--mk-acc2)}
+</style>
+</head><body>
 <div class="demo" data-i18n="demo">Concept preview made for Dole Mobile Shop. Not live yet.</div>
 <header><div class="wrap bar"><a class="logo" href="#top"><bdi dir="ltr">dole.</bdi><small data-i18n="logoSub">Mobile repair &amp; accessories</small></a>
-<div><button class="lang" id="lang" type="button">عربي</button><a class="call-top" href="tel:+97470472889">7047 2889</a></div></div></header>
+<div><button class="lang" id="lang" type="button">عربي</button><button class="mk-btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="mkSheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-mk="menu">Menu</span></button><a class="call-top" href="tel:+97470472889">7047 2889</a></div></div></header><div class="mk-sheet" id="mkSheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="mk-top"><b><bdi dir="ltr">Dole Mobile Shop</bdi></b><button class="mk-x" id="mkX" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav aria-label="Menu"><a href="#top">Home</a><a href="#quote">Repair price</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a><a href="#book">Get a price</a><a href="#visit">Hours &amp; location</a></nav><div class="mk-foot"><a class="mk-main" href="tel:+97470472889" data-mk="call">Call</a><a class="mk-main" href="https://wa.me/97470472889" target="_blank" rel="noopener" data-mk="wa">WhatsApp</a><button type="button" id="mkSave" data-mk="save">Save our number</button><button type="button" id="mkLang">عربي</button></div></div>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <div class="open"><i></i><b data-open>Open now</b></div><h1 data-i18n="h1">Phone trouble at 3 AM? We&#x27;re open.</h1><p class="lede" data-i18n="lede">Screen and battery repairs, honest diagnosis and quality accessories, right by Souq Waqif. Open 24 hours, every day.</p>
@@ -157,6 +198,7 @@ html[dir=rtl] .feat h2{line-height:1.3}
 <label><span data-i18n="fNeed">What do you need?</span><select id="fNeed"><option data-i18n="s0">Screen &amp; LCD replacement</option><option data-i18n="s1">Battery replacement</option><option data-i18n="s2">Expert diagnostics</option><option data-i18n="s3">Cases &amp; accessories</option><option data-i18n="other">Something else</option></select></label>
 <label><span data-i18n="fMsg">Details</span><textarea id="fMsg" data-ph="fMsgPh" placeholder="Tell us a little more"></textarea></label>
 <p class="err" id="err" role="alert"></p><button class="btn btn-wa" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i18n="send">Send on WhatsApp</span></button></form></div></section>
+<section id="faq"><div class="wrap"><h2 class="sec" data-mk="faqH">Questions customers ask</h2><p class="mk-faq-sub" data-mk="faqP">Quick answers before you call.</p><div class="mk-faq" id="mkFaq"></div></div></section>
 <section id="visit"><div class="wrap visit-grid"><div><h2 class="sec" data-i18n="visitH">Find us</h2><dl class="facts">
 <div class="fact"><dt data-i18n="hours">Hours</dt><dd data-i18n="hoursV">Open 24 hours, every day</dd></div>
 <div class="fact"><dt data-i18n="phone">Phone</dt><dd><a href="tel:+97470472889" dir="ltr">+974 7047 2889</a></dd></div>
@@ -207,4 +249,47 @@ wireChips(root,draw);document.getElementById('rwModel').addEventListener('input'
 document.getElementById('rwSend').onclick=()=>{const b=picked(root,'brand')[0]||'',m=document.getElementById('rwModel').value.trim(),p=picked(root,'prob');
 sendWA([t('rwMsg'),t('rwPhone')+': '+[b,m].filter(Boolean).join(' '),p.length?t('rwIssue')+': '+p[0]:''].filter(Boolean).join('\n'))}})();
 
-</script></body></html>
+</script>
+<script>
+(()=>{const C={"name": "Dole Mobile Shop", "tel": "+97470472889", "addr": "Al Bareed St, near Souq Waqif and Deera Souq, Doha (plus code 7GQP+5X)", "url": "https://osamaskar.github.io/doha-shop-demos/dole-mobile/", "email": null, "insta": null, "hours": null, "faq": [["Are you open at night?", "Yes. We are open 24 hours, every day.", "هل أنتم مفتوحون في الليل؟", "نعم. نعمل 24 ساعة، كل يوم."], ["What do you repair?", "Screen replacements, battery fixes and diagnostics for phones, iPhones included. Customers also mention our LCD repairs.", "ماذا تصلحون؟", "تغيير الشاشات، وإصلاح البطاريات، وفحص الأجهزة، بما فيها الآيفون. ويذكر عملاؤنا أيضاً تصليح شاشات LCD."], ["Do you sell accessories?", "Yes. Quality accessories, gadgets and watches. Ask about our current discounts.", "هل تبيعون إكسسوارات؟", "نعم. إكسسوارات بجودة عالية، وأجهزة وساعات. اسأل عن خصوماتنا الحالية."], ["Where are you?", "On Al Bareed Street, near Souq Waqif and Deera Souq.", "أين موقعكم؟", "في شارع البريد، بالقرب من سوق واقف وسوق الديرة."]], "menu": [["top", "Home", "الرئيسية"], ["quote", "Repair price", "سعر التصليح"], ["services", "Services", "خدماتنا"], ["reviews", "Reviews", "آراء العملاء"], ["faq", "Questions", "أسئلة شائعة"], ["book", "Get a price", "اطلب سعراً"], ["visit", "Hours & location", "المواعيد والموقع"]], "t": {"menu": ["Menu", "القائمة"], "close": ["Close", "إغلاق"], "call": ["Call", "اتصل"], "wa": ["WhatsApp", "واتساب"], "save": ["Save our number", "احفظ رقمنا"], "insta": ["Instagram", "إنستغرام"], "faqH": ["Questions customers ask", "أسئلة يسألها العملاء"], "faqP": ["Quick answers before you call.", "إجابات سريعة قبل أن تتصل."], "openNow": ["Open now", "مفتوح الآن"], "closedNow": ["Closed now", "مغلق الآن"], "closes": ["closes", "يغلق"], "opens": ["opens", "يفتح"], "tomorrow": ["tomorrow", "غداً"], "closed": ["Closed", "مغلق"]}};
+const $=s=>document.querySelector(s),root=document.documentElement;
+const lang=()=>(root.lang||'en').slice(0,2)==='ar'?'ar':'en';
+const sheet=$('#mkSheet'),btn=$('#mkBtn');
+/* ---- texts ---- */
+function texts(){const l=lang(),i=l==='ar'?1:0;
+document.querySelectorAll('[data-mk]').forEach(e=>{const v=C.t[e.dataset.mk];if(v)e.textContent=v[i]});
+sheet.querySelectorAll('nav a').forEach((a,k)=>a.textContent=C.menu[k][i+1]);
+const f=$('#mkFaq');if(f)f.innerHTML=C.faq.map(q=>'<details><summary>'+q[l==='ar'?2:0]+'</summary><p>'+q[l==='ar'?3:1]+'</p></details>').join('');
+const ln=$('#mkLang');if(ln)ln.textContent=l==='ar'?'English':'عربي';
+hours()}
+/* ---- hours ---- */
+const DAYS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ar:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
+function fm(m,l){m=m%1440;let h=Math.floor(m/60),mi=m%60;const pm=h>=12;h=h%12||12;const t=h+(mi?':'+String(mi).padStart(2,'0'):'');
+if(l==='ar')return t+(m===0?' منتصف الليل':pm?' م':' ص');return m===0?'midnight':t+(pm?' PM':' AM')}
+function nowQ(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Qatar'}));return {d:d.getDay(),m:d.getHours()*60+d.getMinutes()}}
+function hours(){const box=$('#mkHours');if(!box||!C.hours)return;const l=lang(),H=C.hours,n=nowQ();
+let open=false,closeAt=null;(H[n.d]||[]).forEach(r=>{if(n.m>=r[0]&&n.m<r[1]){open=true;closeAt=r[1]}});
+if(!open){const y=H[(n.d+6)%7]||[];y.forEach(r=>{if(r[1]>1440&&n.m<r[1]-1440){open=true;closeAt=r[1]-1440}})}
+let next=null;if(!open){for(let k=0;k<8&&!next;k++){const day=(n.d+k)%7;(H[day]||[]).forEach(r=>{if(!next&&(k>0||r[0]>n.m))next={k,day,m:r[0]}})}}
+const T=C.t;let st;
+if(open)st='<span class="mk-now"><i></i>'+T.openNow[l==='ar'?1:0]+' · '+T.closes[l==='ar'?1:0]+' '+fm(closeAt,l)+'</span>';
+else st='<span class="mk-now off"><i></i>'+T.closedNow[l==='ar'?1:0]+(next?' · '+T.opens[l==='ar'?1:0]+' '+(next.k===0?'':next.k===1?T.tomorrow[l==='ar'?1:0]+' ':DAYS[l][next.day]+' ')+fm(next.m,l):'')+'</span>';
+const order=[6,0,1,2,3,4,5];
+box.innerHTML=st+'<table>'+order.map(d=>'<tr'+(d===n.d?' class="today"':'')+'><td>'+DAYS[l][d]+'</td><td>'+((H[d]&&H[d].length)?H[d].map(r=>fm(r[0],l)+' – '+fm(r[1],l)).join('<br>'):T.closed[l==='ar'?1:0])+'</td></tr>').join('')+'</table>'}
+/* ---- menu ---- */
+function openM(){sheet.classList.add('mk-on');document.body.classList.add('mk-lock');btn.setAttribute('aria-expanded','true');
+const secs=C.menu.map(m=>document.getElementById(m[0])).filter(Boolean);let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s});
+sheet.querySelectorAll('nav a').forEach((a,k)=>{a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id);a.style.transitionDelay=(40+k*30)+'ms'});$('#mkX').focus()}
+function closeM(){sheet.classList.remove('mk-on');document.body.classList.remove('mk-lock');btn.setAttribute('aria-expanded','false');sheet.querySelectorAll('nav a').forEach(a=>a.style.transitionDelay='0ms')}
+btn.onclick=openM;$('#mkX').onclick=()=>{closeM();btn.focus()};
+sheet.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeM));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('mk-on')){closeM();btn.focus()}});
+const sl=$('#lang');$('#mkLang').onclick=()=>{if(sl)sl.click()};
+/* ---- save contact ---- */
+$('#mkSave').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','FN:'+C.name,'ORG:'+C.name,'TEL;TYPE=WORK,VOICE:'+C.tel,
+'ADR;TYPE=WORK:;;'+C.addr.replace(/[,;]/g,' ')+';Doha;;;Qatar','URL:'+C.url].concat(C.email?['EMAIL;TYPE=WORK:'+C.email]:[]).concat(C.insta?['X-SOCIALPROFILE;TYPE=instagram:'+C.insta]:[]).concat(['END:VCARD']).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=C.name.replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,' ').trim()+'.vcf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+new MutationObserver(texts).observe(root,{attributes:true,attributeFilter:['lang']});
+texts();setInterval(hours,60000)})();
+</script>
+</body></html>
