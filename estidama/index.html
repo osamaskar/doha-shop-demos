@@ -280,6 +280,39 @@ section[id]{scroll-margin-top:60px}
 html[dir=ltr] .news-nav svg{transform:scaleX(-1)}
 @media(min-width:1180px){.news{margin:0;padding:4px 0 18px}}
 
+
+/* reader */
+.reader{position:fixed;inset:0;z-index:65;background:#fff;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.reader.open{visibility:visible;opacity:1;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.rd-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px;padding:0 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.rd-back{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--f);color:var(--plum);background:none;border:0;cursor:pointer;padding:8px 4px}
+html[dir=ltr] .rd-back svg{transform:scaleX(-1)}
+.rd-share{font:500 14px var(--f);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.reader article{max-width:720px;margin:0 auto;padding-bottom:60px}
+.rd-ph{aspect-ratio:16/10;overflow:hidden;background:var(--mist)}
+.rd-ph img{width:100%;height:100%;object-fit:cover}
+.rd-ph.brand{display:grid;place-items:center;background:linear-gradient(135deg,var(--plum),#3d0720)}
+.rd-ph.brand img{width:auto;height:auto;max-width:46%;max-height:50%;background:#fff;border-radius:16px;padding:14px;object-fit:contain}
+.rd-ph.brand .pt-mark{background:#fff;border-radius:16px;padding:16px 26px;height:auto;font-size:32px}
+@media(min-width:760px){.reader article{padding-top:28px}.rd-ph{border-radius:22px}}
+.rd-in{padding:24px 22px 0;display:grid;gap:16px}
+.rd-in time{font-size:14px;color:var(--green);font-weight:600}
+.rd-in h1{font-size:clamp(28px,6vw,40px);line-height:1.3;letter-spacing:0}
+html[lang=en] .rd-in h1{line-height:1.15;letter-spacing:-.5px}
+.rd-in p{font-size:18px;line-height:1.95;color:#2c2430}
+html[lang=en] .rd-in p{line-height:1.7}
+.rd-who{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}
+.rd-who small{color:var(--muted);font-size:14px}
+.rd-who>div{display:flex;flex-wrap:wrap;gap:10px}
+.rd-who>div>span{display:inline-flex;align-items:center;gap:10px;background:var(--mist);border-radius:999px;padding:6px 16px 6px 6px;font-weight:500;font-size:15px}
+html[dir=rtl] .rd-who>div>span{padding:6px 6px 6px 16px}
+.rd-who .mono{width:34px;height:34px;font-size:15px}
+.rd-who .mono::before{inset:2px}
+.rd-in .btn{justify-self:start}
+.rd-next{display:grid;gap:4px;text-decoration:none;color:inherit;margin-top:14px;padding:20px;border-radius:18px;background:var(--plum-soft)}
+.rd-next small{color:var(--plum);font-weight:600;font-size:13px}
+.rd-next b{font-size:18px;font-weight:600;line-height:1.45}
+
 /* gallery */
 .gal{columns:2;column-gap:10px}
 .gal button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--mist);break-inside:avoid}
@@ -487,6 +520,11 @@ html[dir=ltr] .lb .pv svg,html[dir=ltr] .lb .nx svg{transform:scaleX(-1)}
   </div>
 </section>
 
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Article">
+  <div class="rd-bar"><button type="button" id="rdBack" class="rd-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><span data-t="back">رجوع إلى الأخبار</span></button><button type="button" id="rdShare" class="rd-share">مشاركة</button></div>
+  <article id="rdBody"></article>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
   <img id="lbImg" alt="">
   <button class="x" type="button" id="lbX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -563,7 +601,7 @@ html[dir=ltr] .lb .pv svg,html[dir=ltr] .lb .nx svg{transform:scaleX(-1)}
 <script>
 const WA='https://wa.me/97433350520';
 const EN={demo:"Concept preview proposed for Estidama Training Center. Not officially live.",
-nTr:"Trainers",nNews:"News",nGal:"Gallery",menu:"Menu",mHome:"Home",mHomeS:"About us and our vision",mProg:"Upcoming programs",mProgS:"Register your interest",mTr:"Trainers",mTrS:"Estidama program experts",mSvc:"Trainer services",mSvcS:"Accreditation, membership, halls",mNews:"News & articles",mNewsS:"The latest from Estidama",mGal:"Media gallery",mGalS:"Photos from our workshops",mImp:"Your impact",mImpS:"Calculate your training reach",mStory:"Our story & partners",mStoryS:"The Estidama community",mContact:"Contact us",mContactS:"On the Doha Corniche",mWa:"WhatsApp",trTag:"Trainers",trH:"Experts who make trainers.",trP:"The trainers and experts who led the workshops of the Estidama Professional Training Program. Tap any trainer to see the workshops they delivered.",joinP:"A trainer who wants to join the Estidama community?",joinB:"Apply for trainer accreditation",nwTag:"News & articles",nwH:"What's happening at Estidama.",glTag:"Media gallery",glH:"Moments from our workshops.",glP:"From Estidama program sessions and events in Doha. Tap any photo to enlarge it.",glMore:"More photos and videos on Instagram",read:"Read the story",readIg:"View on Instagram",newB:"New",sessions:"Workshops led",photo:"Photo",nProg:"Programs",nImpact:"Your impact",nSvc:"Trainer services",nStory:"Our story",nContact:"Contact",ctaS:"Join a program",
+nTr:"Trainers",nNews:"News",nGal:"Gallery",menu:"Menu",mHome:"Home",mHomeS:"About us and our vision",mProg:"Upcoming programs",mProgS:"Register your interest",mTr:"Trainers",mTrS:"Estidama program experts",mSvc:"Trainer services",mSvcS:"Accreditation, membership, halls",mNews:"News & articles",mNewsS:"The latest from Estidama",mGal:"Media gallery",mGalS:"Photos from our workshops",mImp:"Your impact",mImpS:"Calculate your training reach",mStory:"Our story & partners",mStoryS:"The Estidama community",mContact:"Contact us",mContactS:"On the Doha Corniche",mWa:"WhatsApp",trTag:"Trainers",trH:"Experts who make trainers.",trP:"The trainers and experts who led the workshops of the Estidama Professional Training Program. Tap any trainer to see the workshops they delivered.",joinP:"A trainer who wants to join the Estidama community?",joinB:"Apply for trainer accreditation",nwTag:"News & articles",nwH:"What's happening at Estidama.",glTag:"Media gallery",glH:"Moments from our workshops.",glP:"From Estidama program sessions and events in Doha. Tap any photo to enlarge it.",glMore:"More photos and videos on Instagram",read:"Read the story",ledBy:"Led by",nextArt:"Next story",share:"Share",copied:"Link copied",back:"Back to news",readIg:"View on Instagram",newB:"New",sessions:"Workshops led",photo:"Photo",nProg:"Programs",nImpact:"Your impact",nSvc:"Trainer services",nStory:"Our story",nContact:"Contact",ctaS:"Join a program",
 eyebrow:"Accredited by Qatar's Ministry of Education and Higher Education",h1a:"We prepare the trainer…",h1b:"who prepares others.",
 lede:"At Estidama, training doesn't stop with you. We equip you with real skills and recognised credentials, so your impact reaches your team, your organisation and your community. That's how knowledge becomes sustainable.",
 cta1:"Explore upcoming programs",cta2:"Calculate your impact",t1:"In collaboration with ICF Doha Chapter",t2:"On the Doha Corniche",
@@ -593,7 +631,7 @@ const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.t
 Object.assign(AR,{openYes:"مفتوح الآن",openNo:"مغلق الآن · نفتح 9 صباحاً",regInterest:"سجّل اهتمامك",price:"الرسوم",mode:"النمط",trainer:"المدرب",inPerson:"حضوري",remote:"عن بُعد",workshop:"ورشة عمل",cohort:"دفعة تدريبية",
 msgProg:"مرحباً استدامة، أرغب في تسجيل اهتمامي في:",name:"الاسم الكامل",namePh:"اسمك",org:"جهة العمل (اختياري)",orgPh:"أين تعمل",details:"تفاصيل",detailsPh:"أي معلومة تود إضافتها",
 date:"التاريخ المفضل",people:"عدد الحضور",dur:"المدة",half:"نصف يوم",full:"يوم كامل",multi:"عدة أيام",specialty:"التخصص / المسمى",specialtyPh:"مثال: القيادة، الكوتشينج",
-msgSvc:"مرحباً استدامة، أرغب في طلب:",errName:"يرجى كتابة الاسم.",read:"اقرأ الخبر",readIg:"شاهد على إنستغرام",newB:"جديد",sessions:"الورش التي قدّمها"});
+msgSvc:"مرحباً استدامة، أرغب في طلب:",errName:"يرجى كتابة الاسم.",read:"اقرأ الخبر",ledBy:"قدّم الورشة",nextArt:"الخبر التالي",share:"مشاركة",copied:"تم نسخ الرابط",readIg:"شاهد على إنستغرام",newB:"جديد",sessions:"الورش التي قدّمها"});
 let L='ar';const T=k=>(L==='ar'?AR:EN)[k]||k;
 
 /* ---------- programs ---------- */
@@ -709,15 +747,47 @@ document.querySelectorAll('[data-count],.reveal').forEach(el=>io.observe(el));
 const ringIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){ringIO.disconnect();drawRings()}},{threshold:.3});ringIO.observe(svg);
 
 
+/* ---------- articles (Estidama's own news, hosted on this site) ---------- */
+const ARTS={
+shareek:{nw:1,d:['ديسمبر 2026','Dec 2026'],brand:'shareek',ig:1,t:['شراكة مع مركز شريك التدريب الدولي في سلطنة عُمان','Partnership with Shareek International Training Center, Oman'],
+ p:{ar:['وقّع مركز استدامة للتدريب شراكة مع مركز شريك التدريب الدولي في سلطنة عُمان، في خطوة نحو مزيد من التعاون الإقليمي لتطوير مهنة الكوتشينج.','تفتح هذه الشراكة الباب أمام برامج مشتركة وتبادل للخبرات بين المدربين في قطر وعُمان.'],
+ en:['Estidama Training Center has partnered with Shareek International Training Center in the Sultanate of Oman, a step towards closer regional cooperation in professional coaching.','The partnership opens the way to joint programs and an exchange of experience between trainers in Qatar and Oman.']}},
+icf:{nw:1,d:['نوفمبر 2026','Nov 2026'],brand:'partners/icf-doha.png',ig:1,t:['تعاون مع الاتحاد الدولي للكوتشينج – فرع الدوحة','Collaboration with ICF Doha Chapter'],
+ p:{ar:['أعلن مركز استدامة للتدريب عن تعاونه مع الاتحاد الدولي للكوتشينج – فرع الدوحة، لدعم ثقافة الكوتشينج الاحترافي في قطر.','يهدف التعاون إلى تقديم برامج وفق المعايير المهنية الدولية، وفتح مسارات أوضح للمدربين الراغبين في الاعتماد الدولي.'],
+ en:['Estidama Training Center announced a collaboration with the International Coaching Federation (ICF) Doha Chapter to support professional coaching culture in Qatar.','The collaboration aims to deliver programs built on international professional standards, with clearer paths for trainers seeking international accreditation.']}},
+dialog:{d:['25 أغسطس 2024','25 Aug 2024'],img:'media/n1.jpg',t:['جلسة حوار مفتوحة مع المدربين','An open dialogue session with the trainers'],
+ p:{ar:['ضمن جلسات برنامج استدامة للتدريب الاحترافي، نُفّذت جلسة حوار مفتوحة بحضور جميع مدربي البرنامج، لمناقشة خطوات الاجتياز وفرق العمل وخطوات تقديم العرض النهائي.','ثم ناقش الحضور الأسئلة الأساسية: ماذا بعد اجتياز برنامج استدامة؟ كيف يمكن للمدرب الانطلاق؟ ما شراكات برنامج استدامة في المجتمع؟ كيف سيتم التسويق للمدربين؟ كيف يمكن اعتماد الشهادات؟ وما خطوات تعزيز دور المدربين في المجتمع؟ وغيرها من الأسئلة التي طرحها المتدربون.','وفي ختام الجلسة التُقطت صورة جماعية لجميع الحضور.'],
+ en:['As part of the Estidama Professional Training Program, an open dialogue session was held with all of the program\'s trainers to discuss the steps to graduate, the work teams, and how to present the final project.','The group then discussed the key questions: what comes after the Estidama program? How does a new trainer get started? What partnerships does the program have in the community? How will trainers be marketed? How are certificates accredited? And how can trainers play a bigger role in society?','The session ended with a group photo of everyone who attended.']}},
+media:{d:['7 أغسطس 2024','7 Aug 2024'],img:'media/n2.jpg',t:['الظهور الإعلامي مع الإعلامية مروة صالح','Media appearance training with Marwa Saleh'],
+ p:{ar:['ضمن جلسات برنامج استدامة، نُفّذت جلسة متخصصة في الظهور الإعلامي، درّبت فيها الإعلامية مروة صالح المدربين من خلال تجربة عملية لجلسات الحوار والنقاش الإعلامي.','وتم خلالها تقييم ردود الأفعال، وتحديد خطوات الظهور الإعلامي المناسب لكل متدرب حسب مجال تخصصه.','وصف المتدربون التجربة بأنها منحتهم دفعة إعلامية كبيرة للوقوف أمام الكاميرا والحوار المباشر مع وسائل الإعلام بمختلف أنواعها.'],
+ en:['As part of the Estidama program, a specialist session on media appearance was held. TV presenter Marwa Saleh trained the participants through hands-on interview and panel-debate practice.','Each participant\'s reactions were assessed, and the right approach to media appearances was set out for each person according to their field.','Participants said the session gave them a real boost in confidence for standing in front of the camera and speaking directly with every kind of media.']}},
+mulla:{d:['1 أغسطس 2024','1 Aug 2024'],img:'media/n3.jpg',t:['زيارة الفنانة مريم الملا لبرنامج استدامة 3','Artist Maryam Al-Mulla visits Estidama 3'],
+ p:{ar:['يتشرف برنامج استدامة باستضافة كوادر مميزة من دولة قطر ضمن ساعات التدريب، لينقلوا تجاربهم وخبراتهم إلى المتدربين.','وفي هذا الإطار استضاف البرنامج الفنانة مريم الملا في لقاء مميز، تحدثت فيه عن تجربتها في الرسم وكيف حوّلته من هواية إلى احتراف، ثم إلى تدريب الآخرين على هذا الإبداع.','كما أشادت بدورة إعداد المدربين التي اجتازتها بإشراف د. عيسى الحر، وبأثرها الكبير في مسيرتها التدريبية.'],
+ en:['The Estidama program regularly hosts distinguished people from Qatar during its training hours to share their experience with participants.','As part of this, the program welcomed artist Maryam Al-Mulla, who spoke about how she turned drawing from a hobby into a profession, and then into training others.','She also praised the Training of Trainers course she completed under Dr. Issa Al-Hurr, and the big difference it made to her work as a trainer.']}},
+games:{d:['28 يوليو 2024','28 Jul 2024'],img:'media/n4.jpg',t:['الألعاب التدريبية: الواقعية والإلكترونية','Training games, live and digital'],
+ p:{ar:['انطلق اليوم الحادي عشر من برنامج استدامة بجلساته الثلاث تحت عنوان «الألعاب التدريبية»، بقيادة المدربة سارة بوجسوم والمدربة فاطمة الشروقي.','استعرضت الورشة مجموعة من الألعاب التدريبية الواقعية والافتراضية والإلكترونية، وطُبّقت مباشرة مع المتدربين مع تحديد نوع كل لعبة واحتياجاتها.'],
+ en:['Day eleven of the Estidama program, across its three sessions, was titled "Training games" and led by trainers Sara Bu Jassoum and Fatima Al-Shorouqi.','The workshop showed a range of live, virtual and digital training games. Participants played each one on the spot and worked out what kind of game it is and what it needs to run.']}},
+summer:{d:['16 يوليو 2024','16 Jul 2024'],img:'media/n5.jpg',t:['استدامة يشارك في «صيفك غير 5»','Estidama joins "Saifak Ghair 5"'],
+ p:{ar:['يشارك مدربو برنامج استدامة للتدريب الاحترافي في تنفيذ ورش ودورات برنامج «صيفك غير 5» الذي تنظمه جمعية قطر الخيرية خلال الفترة من 7 إلى 31 يوليو 2024.','يضم البرنامج الصيفي مهارات حياتية، وبرامج رياضية، وأسس البروتوكول، وتحفيز الخيال بالقصص، وتنمية القدرات اللغوية والتعبيرية، ورحلات ترفيهية، بما يعزز مهارات بناء الشخصية لدى المشاركين.'],
+ en:['Trainers from the Estidama Professional Training Program are delivering workshops and courses in "Saifak Ghair 5", Qatar Charity\'s summer program, running from 7 to 31 July 2024.','The program covers life skills, sports, the basics of protocol, storytelling to spark imagination, language and self-expression skills, and leisure trips, all helping participants build character.']}},
+charisma:{d:['14 يوليو 2024','14 Jul 2024'],img:'media/n6.jpg',t:['صناعة كاريزما المدرب','Building trainer charisma'],
+ p:{ar:['انطلق اليوم الثامن من برنامج استدامة بجلساته الثلاث تحت عنوان «صناعة كاريزما المدرب»، بقيادة المدربة غادة أبوجسوم والمدربة فوزية الحر.','تعرّف المتدربون خلال الورشة على أسس وقواعد كاريزما المدرب، والخطوات التسع التي يكوّن بها كل متدرب كاريزماه الخاصة، كما استعرضت الورشة بناء الهوية الخاصة للمدرب التي تعكس قيمه التدريبية والمجال الذي يدرّب فيه.'],
+ en:['Day eight of the Estidama program, across its three sessions, was titled "Building trainer charisma" and led by trainers Ghada Abu Jassoum and Fawzia Al-Hurr.','Participants learned the foundations of a trainer\'s charisma and the nine steps each of them can use to build their own. The workshop also covered building a personal trainer identity that reflects their values and the field they train in.']}},
+day:{d:['21 يوليو 2024','21 Jul 2024'],img:'media/g5.jpg',t:['مهارة إدارة اليوم التدريبي','Running a training day'],
+ p:{ar:['انطلق اليوم العاشر من برنامج استدامة بجلساته الثلاث تحت عنوان «مهارة إدارة اليوم التدريبي»، بقيادة المدرب د. عيسى الحر.','استعرضت الورشة خطوات ربط العروض بمدة الورشة، وكيفية تنظيم المادة التدريبية والتطبيقات العملية خلال المدة المحددة.','كما تعلّم المتدربون إدارة وقت الورشة باحترافية، وتقسيمه على الجلسات بما يتناسب مع المادة من جهة، ومع الفئة المستهدفة من جهة أخرى.'],
+ en:['Day ten of the Estidama program, across its three sessions, was titled "Running a training day" and led by Dr. Issa Al-Hurr.','The workshop covered how to fit presentations to the length of a workshop, and how to organise training material and hands-on activities within the time available.','Participants also learned to manage workshop time professionally, dividing it across sessions to suit both the material and the audience.']}},
+barriers:{d:['18 يوليو 2024','18 Jul 2024'],img:'media/g8.jpg',t:['الحواجز النفسية والتغلب عليها','Overcoming psychological barriers'],
+ p:{ar:['انطلق اليوم التاسع من برنامج استدامة بجلساته الثلاث تحت عنوان «الحواجز النفسية والتغلب عليها»، بقيادة المدرب حمد الشمري والدكتور سلطان الهاجري.','تعرّف المتدربون على الحواجز التي قد تواجههم كمدربين في مراحل مختلفة: أثناء التجهيز للورشة، وأثناء تنفيذها، وبعد تنفيذها.','وطُبّقت مجموعة من الحواجز النفسية والمادية والإلكترونية لقياس ردود أفعال المتدربين وتقييمها، ثم وُضعت منهجية واضحة لخطوات تجاوز هذه الحواجز في بيئة التدريب الحقيقية.'],
+ en:['Day nine of the Estidama program, across its three sessions, was titled "Overcoming psychological barriers" and led by trainer Hamad Al-Shammari and Dr. Sultan Al-Hajri.','Participants learned about the barriers trainers can face at each stage: while preparing a workshop, while delivering it, and afterwards.','They worked through a series of psychological, physical and digital barriers so their reactions could be measured and assessed, then set out a clear method for getting past these barriers in real training settings.']}},
+types:{d:['4 يونيو 2024','4 Jun 2024'],img:'media/g2.jpg',t:['التصنيفات الشخصية','Personality types'],
+ p:{ar:['انطلق اليوم السادس من برنامج استدامة بجلساته الثلاث تحت عنوان «التصنيفات الشخصية»، بقيادة المدرب حمد الشمري والمدربة رشيدة مزكاني.','تعرّف المتدربون على أنماط الشخصية المختلفة، وعلى اختلاف المدربين في شخصياتهم وأفكارهم وسلوكياتهم.','كما استعرضت الورشة الفروق بين هذه الأنماط، وكيفية التعامل معها، وكيف نكيّف التدريب بما يتناسب مع طبيعة الشخصيات الموجودة في القاعة.'],
+ en:['Day six of the Estidama program, across its three sessions, was titled "Personality types" and led by trainers Hamad Al-Shammari and Rashida Mazkani.','Participants explored different personality types and how trainers differ in personality, thinking and behaviour.','The workshop also covered the differences between these types, how to work with each, and how to adapt training to the personalities in the room.']}},
+fourmat:{d:['4 يونيو 2024','4 Jun 2024'],img:'media/g3.jpg',t:['نظام الفورمات <bdi>4-MAT</bdi>','The 4-MAT system'],
+ p:{ar:['انطلق اليوم الخامس من برنامج استدامة بجلساته الثلاث تحت عنوان «نظام الفورمات 4-MAT»، بقيادة الدكتور عيسى صالح الحر والدكتورة مريم محمد العمادي.','تدرّب المتدربون على معايير الفورمات، ومن خلال هذه الورشة والورشة التالية يتعرّفون على أكثر من 42 معياراً تدريبياً.','ويتدرّب المدربون من خلالها على تقييم الذات وتقييم الآخرين، إذ يُعدّ نظام الفورمات من أعلى معايير التقييم لمنظومة التدريب بكل جوانبها.'],
+ en:['Day five of the Estidama program, across its three sessions, was titled "The 4-MAT system" and led by Dr. Issa Saleh Al-Hurr and Dr. Maryam Mohammed Al-Emadi.','Participants trained on the 4-MAT standards. Across this workshop and the next, they learn more than 42 training standards.','They use them to practise assessing themselves and others, as 4-MAT is one of the highest standards for evaluating every part of a training program.']}}};
+const NEWS_ORDER=['shareek','icf','dialog','media','mulla','games','summer','charisma'];
+
 /* ---------- trainers ---------- */
-const ART='https://estidama.qa/';
-const A={fourmat:['%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d8%ae%d8%a7%d9%85%d8%b3-%d9%85%d9%86-%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d8%ac-%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9-3','نظام الفورمات <bdi>4-MAT</bdi>','The 4-MAT system'],
-day:['%d9%85%d9%87%d8%a7%d8%b1%d8%a9-%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d8%aa%d8%af%d8%b1%d9%8a%d8%a8%d9%8a-%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9-3','مهارة إدارة اليوم التدريبي','Running a training day'],
-barriers:['%d8%a7%d9%84%d8%ad%d9%88%d8%a7%d8%ac%d8%b2-%d8%a7%d9%84%d9%86%d9%81%d8%b3%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d8%ba%d9%84%d8%a8-%d8%b9%d9%84%d9%8a%d9%87%d8%a7-%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85','الحواجز النفسية والتغلب عليها','Overcoming psychological barriers'],
-types:['%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d8%b9-%d9%85%d9%86-%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9-3','التصنيفات الشخصية','Personality types'],
-charisma:['%d8%b5%d9%86%d8%a7%d8%b9%d8%a9-%d9%83%d8%a7%d8%b1%d9%8a%d8%b2%d9%85%d8%a7-%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%a8-%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9-3','صناعة كاريزما المدرب','Building trainer charisma'],
-games:['%d8%a7%d9%84%d8%a3%d9%84%d8%b9%d8%a7%d8%a8-%d8%a7%d9%84%d8%aa%d8%af%d8%b1%d9%8a%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d9%84%d9%83%d8%aa%d8%b1%d9%88%d9%86%d9%8a%d8%8c-%d8%a7%d9%84%d9%88%d8%a7%d9%82','الألعاب التدريبية','Training games'],
-media:['%d8%a7%d9%84%d8%b8%d9%87%d9%88%d8%b1-%d8%a7%d9%84%d8%a7%d8%b9%d9%84%d8%a7%d9%85%d9%8a-%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9-3','الظهور الإعلامي','Media appearance']};
 const TRAINERS=[
  {ar:'د. عيسى صالح الحر',en:'Dr. Issa Saleh Al-Hurr',m:'ع',lead:1,rAr:'المشرف على دورة إعداد المدربين، ومدرب أساسيات الذكاء الاصطناعي',rEn:'Supervises the Training of Trainers course; teaches AI fundamentals',s:['fourmat','day']},
  {ar:'د. مريم محمد العمادي',en:'Dr. Maryam Mohammed Al-Emadi',m:'م',rAr:'معايير التدريب ونظام الفورمات',rEn:'Training standards and the 4-MAT system',s:['fourmat']},
@@ -729,31 +799,45 @@ const TRAINERS=[
  {ar:'سارة بوجسوم',en:'Sara Bu Jassoum',m:'س',rAr:'الألعاب التدريبية الواقعية والإلكترونية',rEn:'Live and digital training games',s:['games']},
  {ar:'فاطمة الشروقي',en:'Fatima Al-Shorouqi',m:'ف',rAr:'الألعاب التدريبية الواقعية والإلكترونية',rEn:'Live and digital training games',s:['games']},
  {ar:'الإعلامية مروة صالح',en:'Marwa Saleh, TV presenter',m:'م',rAr:'التدريب على الظهور الإعلامي والحوار أمام الكاميرا',rEn:'Media training: interviews and speaking on camera',s:['media']}];
-function renderTrainers(){const box=document.getElementById('trainersList');box.innerHTML='';
+function renderTrainers(){const box=document.getElementById('trainersList');box.innerHTML='';const i=L==='ar'?0:1;
 TRAINERS.forEach(t=>{const b=document.createElement('div');b.className='tr reveal in'+(t.lead?' lead':'');b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-expanded','false');
-const links=t.s.map(k=>'<a href="'+ART+A[k][0]+'/" target="_blank" rel="noopener"><span>'+(L==='ar'?A[k][1]:A[k][2])+'</span><span>'+T('read')+'</span></a>').join('');
-b.innerHTML='<div class="mono" aria-hidden="true"><span>'+(L==='ar'?t.m:t.en.replace(/^Dr\.\s*/,'')[0])+'</span></div><h3>'+(L==='ar'?t.ar:t.en)+'</h3><p class="role">'+(L==='ar'?t.rAr:t.rEn)+'</p><div class="more"><small style="opacity:.7">'+T('sessions')+'</small>'+links+'</div>';
+const links=t.s.map(k=>'<a href="#news/'+k+'" data-art="'+k+'"><span>'+ARTS[k].t[i]+'</span><span>'+T('read')+'</span></a>').join('');
+b.innerHTML='<div class="mono" aria-hidden="true"><span>'+(i?t.en.replace(/^Dr\.\s*/,'')[0]:t.m)+'</span></div><h3>'+(i?t.en:t.ar)+'</h3><p class="role">'+(i?t.rEn:t.rAr)+'</p><div class="more"><small style="opacity:.7">'+T('sessions')+'</small>'+links+'</div>';
 const tog=e=>{if(e.target.closest('a'))return;const open=b.getAttribute('aria-expanded')==='true';box.querySelectorAll('.tr').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',open?'false':'true')};
-b.onclick=tog;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}};box.appendChild(b)})}
+b.onclick=tog;b.onkeydown=e=>{if(e.target.closest('a'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}};box.appendChild(b)})}
 document.getElementById('joinBtn').onclick=()=>{svc=SVCS.find(x=>x.id==='trainer');renderSvc(true)};
 
 /* ---------- news ---------- */
-const NEWS=[
- {d:['ديسمبر 2026','Dec 2026'],ar:'شراكة مع مركز شريك التدريب الدولي في سلطنة عُمان',en:'Partnership with Shareek International Training Center, Oman',pAr:'خطوة جديدة نحو تعاون إقليمي لتطوير مهنة الكوتشينج.',pEn:'A new step towards regional cooperation in professional coaching.',brand:'shareek',ig:1,nw:1},
- {d:['نوفمبر 2026','Nov 2026'],ar:'تعاون مع الاتحاد الدولي للكوتشينج – فرع الدوحة',en:'Collaboration with ICF Doha Chapter',pAr:'لنشر ثقافة الكوتشينج الاحترافي وتقديم برامج وفق المعايير الدولية.',pEn:'Spreading professional coaching culture with programs built on international standards.',brand:'partners/icf-doha.png',ig:1,nw:1},
- {d:['أغسطس 2024','Aug 2024'],ar:'جلسة حوار مفتوحة مع المدربين',en:'An open dialogue session with the trainers',pAr:'ماذا بعد اجتياز البرنامج؟ وكيف ينطلق المدرب ويعتمد شهاداته؟',pEn:'What comes after the program, and how trainers launch and accredit their work.',img:'media/n1.jpg',u:'%d8%ac%d9%84%d8%b3%d8%a9-%d8%ad%d9%88%d8%a7%d8%b1-%d9%85%d9%81%d8%aa%d9%88%d8%ad%d8%a9-%d9%85%d8%b9-%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%a8%d9%8a%d9%86'},
- {d:['أغسطس 2024','Aug 2024'],ar:'الظهور الإعلامي مع الإعلامية مروة صالح',en:'Media appearance training with Marwa Saleh',pAr:'تجربة عملية للحوار والنقاش الإعلامي أمام الكاميرا.',pEn:'Hands-on practice for interviews and debates on camera.',img:'media/n2.jpg',u:A.media[0]},
- {d:['أغسطس 2024','Aug 2024'],ar:'زيارة الفنانة مريم الملا لبرنامج استدامة 3',en:'Artist Maryam Al-Mulla visits Estidama 3',pAr:'كيف تحوّلت هواية الرسم إلى احتراف وتدريب للآخرين.',pEn:'How a love of drawing became a profession and a course of its own.',img:'media/n3.jpg',u:'%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%81%d9%86%d8%a7%d9%86%d8%a9-%d9%85%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d9%85%d9%84%d8%a7-%d9%84%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d8%ac-%d8%a7%d8%b3%d8%aa%d8%af'},
- {d:['يوليو 2024','Jul 2024'],ar:'الألعاب التدريبية: الواقعية والإلكترونية',en:'Training games, live and digital',pAr:'ورشة طبّق فيها المتدربون ألعاباً تدريبية واقعية وافتراضية.',pEn:'A workshop where trainees tried live and virtual training games first-hand.',img:'media/n4.jpg',u:A.games[0]},
- {d:['يوليو 2024','Jul 2024'],ar:'استدامة يشارك في «صيفك غير 5»',en:'Estidama joins "Saifak Ghair 5"',pAr:'مدربو استدامة في البرنامج الصيفي مع قطر الخيرية.',pEn:'Estidama trainers in Qatar Charity\'s summer program.',img:'media/n5.jpg',u:'%d8%a7%d8%b3%d8%aa%d8%af%d8%a7%d9%85%d8%a9-%d9%8a%d8%b4%d8%a7%d8%b1%d9%83-%d9%81%d9%8a-%d8%b5%d9%8a%d9%81%d9%83-%d8%ba%d9%8a%d8%b1-5'},
- {d:['يوليو 2024','Jul 2024'],ar:'صناعة كاريزما المدرب',en:'Building trainer charisma',pAr:'الخطوات التسع لبناء كاريزما المدرب وهويته الخاصة.',pEn:'Nine steps to a trainer\'s own charisma and identity.',img:'media/n6.jpg',u:A.charisma[0]}];
+const phHtml=(a,cls)=>a.brand?(a.brand==='shareek'?'<div class="'+cls+' brand"><span class="pt-mark">شريك<small>SHAREEK</small></span></div>':'<div class="'+cls+' brand"><img src="'+a.brand+'" alt="" loading="lazy"></div>'):'<div class="'+cls+'"><img src="'+a.img+'" alt="" loading="lazy"></div>';
 function renderNews(){const box=document.getElementById('newsList');box.innerHTML='';const i=L==='ar'?0:1;
-NEWS.forEach(n=>{const a=document.createElement('a');a.className='nw'+(n.nw?' new':'');a.target='_blank';a.rel='noopener';a.href=n.ig?'https://instagram.com/estidamaqa':ART+n.u+'/';
-const ph=n.brand?(n.brand==='shareek'?'<div class="ph brand"><span class="pt-mark">شريك<small>SHAREEK</small></span></div>':'<div class="ph brand"><img src="'+n.brand+'" alt="" loading="lazy"></div>'):'<div class="ph"><img src="'+n.img+'" alt="" loading="lazy"></div>';
-a.innerHTML=ph+'<div class="bd"><time>'+(n.nw?T('newB')+' · ':'')+n.d[i]+'</time><h3>'+(i?n.en:n.ar)+'</h3><p>'+(i?n.pEn:n.pAr)+'</p><span class="go">'+T(n.ig?'readIg':'read')+'</span></div>';box.appendChild(a)})}
+NEWS_ORDER.forEach(k=>{const n=ARTS[k];const a=document.createElement('a');a.className='nw'+(n.nw?' new':'');a.href='#news/'+k;a.dataset.art=k;
+a.innerHTML=phHtml(n,'ph')+'<div class="bd"><time>'+(n.nw?T('newB')+' · ':'')+n.d[i]+'</time><h3>'+n.t[i]+'</h3><p>'+n.p[i?'en':'ar'][0]+'</p><span class="go">'+T('read')+'</span></div>';box.appendChild(a)})}
 const nwBox=document.getElementById('newsList');
 const nwStep=d=>{const w=(nwBox.querySelector('.nw')||{offsetWidth:300}).offsetWidth+16;nwBox.scrollBy({left:d*w*(document.documentElement.dir==='rtl'?-1:1),behavior:'smooth'})};
 document.getElementById('nwNext').onclick=()=>nwStep(1);document.getElementById('nwPrev').onclick=()=>nwStep(-1);
+
+/* ---------- article reader ---------- */
+const rd=document.getElementById('reader');let rdKey=null,rdFrom=null;
+function renderReader(){if(!rdKey)return;const a=ARTS[rdKey],i=L==='ar'?0:1;
+const who=TRAINERS.filter(t=>t.s.includes(rdKey));
+const order=NEWS_ORDER.concat(Object.keys(ARTS).filter(k=>!NEWS_ORDER.includes(k)));const nx=order[(order.indexOf(rdKey)+1)%order.length];
+document.getElementById('rdBody').innerHTML=phHtml(a,'rd-ph')+'<div class="rd-in"><time>'+a.d[i]+'</time><h1>'+a.t[i]+'</h1>'+a.p[i?'en':'ar'].map(x=>'<p>'+x+'</p>').join('')+
+(who.length?'<div class="rd-who"><small>'+T('ledBy')+'</small><div>'+who.map(t=>'<span><b class="mono" aria-hidden="true"><span>'+(i?t.en.replace(/^Dr\.\s*/,'')[0]:t.m)+'</span></b>'+(i?t.en:t.ar)+'</span>').join('')+'</div></div>':'')+
+(a.ig?'<a class="btn btn-o" href="https://instagram.com/estidamaqa" target="_blank" rel="noopener">'+T('readIg')+'</a>':'')+
+'<a class="rd-next" href="#news/'+nx+'" data-art="'+nx+'"><small>'+T('nextArt')+'</small><b>'+ARTS[nx].t[i]+'</b></a></div>';
+document.getElementById('rdShare').textContent=T('share')}
+function openArt(k,push){if(!ARTS[k])return;const wasOpen=rd.classList.contains('open');rdKey=k;if(!wasOpen)rdFrom=document.activeElement;renderReader();rd.scrollTop=0;
+if(!wasOpen){rd.classList.add('open');document.body.classList.add('locked');document.getElementById('rdBack').focus()}
+if(push!==false){if(wasOpen)history.replaceState({art:k},'','#news/'+k);else history.pushState({art:k},'','#news/'+k)}}
+function closeArt(fromPop){if(!rd.classList.contains('open'))return;rd.classList.remove('open');document.body.classList.remove('locked');rdKey=null;
+if(!fromPop){if(history.state&&history.state.art)history.back();else history.replaceState(null,'',location.pathname+location.search+'#news')}
+rdFrom&&rdFrom.focus&&rdFrom.focus()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-art]');if(!a)return;e.preventDefault();openArt(a.dataset.art)});
+document.getElementById('rdBack').onclick=()=>closeArt();
+document.getElementById('rdShare').onclick=async()=>{const url=location.href.split('#')[0]+'#news/'+rdKey;const title=ARTS[rdKey].t[L==='ar'?0:1].replace(/<[^>]+>/g,'');
+try{if(navigator.share){await navigator.share({title,url});return}await navigator.clipboard.writeText(url);document.getElementById('rdShare').textContent=T('copied')}catch(_){}};
+addEventListener('popstate',()=>{const m=location.hash.match(/^#news\/(\w+)/);if(m&&ARTS[m[1]])openArt(m[1],false);else closeArt(true)});
+{const m=location.hash.match(/^#news\/(\w+)/);if(m&&ARTS[m[1]]){history.replaceState(null,'',location.pathname+location.search+'#news');history.pushState({art:m[1]},'','#news/'+m[1]);openArt(m[1],false)}}
 
 /* ---------- gallery ---------- */
 const GAL=[['g2',900,1200],['g3',1024,683],['g8',1024,819],['g5',1089,1200],['g4',1024,683],['g1',900,1200],['g7',1024,819],['g6',960,1200],['g9',1024,819]];
@@ -778,7 +862,7 @@ function closeMenu(){sheet.classList.remove('open');document.body.classList.remo
 menuBtn.onclick=openMenu;document.getElementById('sheetX').onclick=()=>{closeMenu();menuBtn.focus()};
 sheet.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));
 document.getElementById('sheetLang').onclick=()=>{setLang(L==='ar'?'en':'ar')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('open'))closeLb();else if(sheet.classList.contains('open')){closeMenu();menuBtn.focus()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('open'))closeLb();else if(rd.classList.contains('open'))closeArt();else if(sheet.classList.contains('open')){closeMenu();menuBtn.focus()}}
 if(lb.classList.contains('open')){const rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight')lbGo(rtl?-1:1);if(e.key==='ArrowLeft')lbGo(rtl?1:-1)}});
 
 /* ---------- language ---------- */
@@ -786,7 +870,7 @@ function setLang(l){L=l;document.documentElement.lang=l;document.documentElement
 document.querySelectorAll('[data-t]').forEach(e=>{const v=(l==='ar'?AR:EN)[e.dataset.t];if(v)e.textContent=v});
 document.getElementById('lang').textContent=l==='ar'?'English':'العربية';
 document.title=l==='ar'?'مركز استدامة للتدريب | Estidama Training Center – Doha':'Estidama Training Center | Doha, Qatar';
-renderProgs(false);renderSvc(false);renderTrainers();renderNews();document.getElementById('sheetLang').textContent=l==='ar'?'English':'العربية';openNow();document.querySelectorAll('[data-count]').forEach(el=>{if(el.textContent!=='0')el.textContent=fmt(+el.dataset.count)+(el.dataset.suffix||'')});
+renderProgs(false);renderSvc(false);renderTrainers();renderNews();renderReader();document.getElementById('sheetLang').textContent=l==='ar'?'English':'العربية';openNow();document.querySelectorAll('[data-count]').forEach(el=>{if(el.textContent!=='0')el.textContent=fmt(+el.dataset.count)+(el.dataset.suffix||'')});
 if(svg.innerHTML){shown=0;drawRings()}}
 document.getElementById('lang').onclick=()=>setLang(L==='ar'?'en':'ar');
 renderProgs(false);renderSvc(false);renderTrainers();renderNews();openNow();
