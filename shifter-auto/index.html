@@ -188,6 +188,10 @@
 @media (prefers-reduced-motion:no-preference){.wl[aria-pressed=true] svg{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
 .open i{animation:ring 1.6s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #1F9D5588}100%{box-shadow:0 0 0 10px #1F9D5500}}}
 @media(min-width:860px){.dash-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+
+.mapbox{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;min-height:300px;background:#e9ecef;display:flex;flex-direction:column}
+.mapbox iframe{border:0;width:100%;flex:1;min-height:260px;display:block}
+.map-go{display:block;text-align:center;padding:14px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg,var(--paper,#fff))}
 </style>
 </head>
 <body>
@@ -359,10 +363,7 @@
           <div class="fact"><dt data-i18n="where">Location</dt><dd data-i18n="whereV">Doha, Qatar (plus code 6GRF+WR)</dd></div>
         </dl>
       </div>
-      <a class="map" href="https://www.google.com/maps/place/?q=place_id:ChIJ4yrzI_3PRT4RaxJOdEeAJe0" target="_blank" rel="noopener">
-        <i class="pin" aria-hidden="true"></i>
-        <span data-i18n="dir">Get directions in Google Maps</span>
-      </a>
+      <div class="mapbox"><iframe src="https://maps.google.com/maps?q=25.242305,51.524566&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe><a class="map-go" href="https://www.google.com/maps/place/?q=place_id:ChIJ4yrzI_3PRT4RaxJOdEeAJe0" target="_blank" rel="noopener"><span data-i18n="dir">Get directions in Google Maps</span></a></div>
     </div>
   </section>
 </main>
