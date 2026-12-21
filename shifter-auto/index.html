@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifter Auto Services | Car repair in Doha, open 24 hours</title>
+<meta name="description" content="Shifter Auto Services: honest car repair in Doha, open 24 hours. Diagnostics, AC, electrical, engine and more. Rated 4.8 on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2A33;      /* engine-bay steel */
+    --paper:#EEF1EE;    /* work-order paper */
+    --carbon:#2D4BA0;   /* carbon-copy pen blue */
+    --tag:#F5D547;      /* mirror repair tag */
+    --steel:#8A949C;
+    --line:#C9D0CC;
+    --white:#FFFFFF;
+    --wa:#1F9D55;
+    --display:"Barlow Condensed","IBM Plex Sans Arabic",sans-serif;
+    --body:"Barlow","IBM Plex Sans Arabic",system-ui,sans-serif;
+    --hand:"Caveat","IBM Plex Sans Arabic",cursive;
+  }
+  html[dir="rtl"]{
+    --display:"IBM Plex Sans Arabic",sans-serif;
+    --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    --hand:"IBM Plex Sans Arabic",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+  a{color:inherit}
+  img{max-width:100%}
+  :focus-visible{outline:3px solid var(--carbon);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* demo ribbon */
+  .demo{background:var(--ink);color:#DCE2DE;font-size:13px;text-align:center;padding:7px 16px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo svg{flex:none}
+  .logo b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;letter-spacing:.5px;line-height:1}
+  .logo small{display:block;font-size:12px;color:var(--steel);font-weight:500;letter-spacing:.2px}
+  .bar-actions{display:flex;gap:8px;align-items:center}
+  .lang{background:none;border:2px solid var(--ink);font:600 14px var(--body);padding:6px 12px;cursor:pointer;color:var(--ink);border-radius:3px}
+  .lang:hover{background:var(--ink);color:var(--paper)}
+  .call-top{display:none;text-decoration:none;font-weight:600;font-size:15px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:3px}
+
+  /* hero */
+  .hero{padding:44px 0 56px;border-bottom:2px solid var(--ink)}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,13vw,108px);line-height:.9;letter-spacing:-.5px;text-transform:none}
+  html[dir="rtl"] h1{line-height:1.15;font-weight:700;font-size:clamp(44px,10vw,84px);letter-spacing:0}
+  .lede{font-size:19px;max-width:30em;margin:20px 0 26px;color:#33414C}
+  .proof{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:26px}
+  .stars{color:#E0A800;letter-spacing:1px;font-size:18px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 17px var(--body);padding:14px 22px;border-radius:3px;border:2px solid var(--ink);cursor:pointer}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn-wa:hover{background:#178246;border-color:#178246}
+  .btn-call{background:transparent;color:var(--ink)}
+  .btn-call:hover{background:var(--ink);color:var(--paper)}
+
+  /* the repair tag: the one bold element */
+  .tag-wrap{position:relative;display:flex;justify-content:center;padding-top:28px}
+  .tag{position:relative;width:min(360px,100%);background:var(--tag);color:var(--ink);padding:56px 26px 26px;
+       clip-path:polygon(16% 0,84% 0,100% 9%,100% 100%,0 100%,0 9%);transform:rotate(-3deg);
+       box-shadow:0 18px 30px -18px rgba(31,42,51,.55)}
+  html[dir="rtl"] .tag{transform:rotate(3deg)}
+  .tag::before{content:"";position:absolute;top:18px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px #D9BB2F}
+  .string{position:absolute;top:0;left:50%;width:2px;height:46px;background:var(--ink);transform:translateX(-1px) rotate(-8deg);transform-origin:top;z-index:2}
+  .tag h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;letter-spacing:.3px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between}
+  html[dir="rtl"] .tag h2{font-family:var(--display)}
+  .tag h2 span{font-weight:600;font-size:16px}
+  .row{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:end;padding:7px 0;border-bottom:1px dashed rgba(31,42,51,.45);font-size:14px}
+  .row dt{font-weight:600}
+  .row dd{font-family:var(--hand);color:var(--carbon);font-size:24px;line-height:1.05}
+  html[dir="rtl"] .row dd{font-size:17px;font-weight:600}
+  .tick{display:inline-block;width:18px;height:18px;border:2px solid var(--ink);vertical-align:-3px;margin-inline-end:6px;position:relative;background:#fff}
+  .tick.on::after{content:"";position:absolute;left:3px;top:-4px;width:7px;height:13px;border:solid var(--carbon);border-width:0 3px 3px 0;transform:rotate(40deg)}
+  .tag .sign{margin-top:14px;font-size:13px;display:flex;justify-content:space-between;align-items:end}
+  .tag .sign em{font-family:var(--hand);font-style:normal;color:var(--carbon);font-size:26px}
+
+  section{padding:64px 0}
+  h2.sec{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1;margin-bottom:12px}
+  html[dir="rtl"] h2.sec{line-height:1.25}
+  .sec-intro{color:#45535E;max-width:36em;margin-bottom:34px}
+
+  /* steps: a real sequence */
+  .steps{list-style:none;display:grid;gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .steps li::before{content:counter(s);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:46px;line-height:.9;color:var(--carbon)}
+  .steps h3{font-size:20px;font-weight:600;margin-bottom:4px}
+  .steps p{color:#45535E;max-width:34em}
+
+  /* services: a price-board style list, not cards */
+  .services{background:var(--ink);color:var(--paper)}
+  .services .sec-intro{color:#B9C3BE}
+  .board{display:grid;gap:0;border-top:1px solid #3B4955}
+  .svc{display:grid;grid-template-columns:1fr auto;gap:12px;padding:18px 0;border-bottom:1px solid #3B4955;align-items:baseline}
+  .svc h3{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1}
+  .svc p{grid-column:1/-1;color:#AEB8B3;font-size:15px;max-width:40em}
+  .svc .ask{font-size:14px;color:var(--tag);text-decoration:none;white-space:nowrap}
+  .svc .ask:hover{text-decoration:underline}
+
+  /* reviews */
+  .quotes{display:grid;gap:28px}
+  blockquote{border-inline-start:4px solid var(--tag);padding-inline-start:18px}
+  blockquote p{font-size:21px;line-height:1.35;font-weight:500}
+  blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--steel)}
+  .g-link{display:inline-block;margin-top:30px;font-weight:600;color:var(--carbon)}
+
+  /* booking */
+  .book{background:var(--white);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .book-grid{display:grid;gap:36px}
+  form{display:grid;gap:16px}
+  label{display:grid;gap:6px;font-weight:600;font-size:15px}
+  input,select,textarea{font:400 17px var(--body);padding:12px 14px;border:2px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);width:100%}
+  textarea{min-height:110px;resize:vertical}
+  .hint{font-size:14px;color:var(--steel)}
+  .err{color:#B3261E;font-size:14px;min-height:1em}
+
+  /* visit */
+  .visit-grid{display:grid;gap:28px}
+  .facts{display:grid;gap:0;border-top:2px solid var(--ink)}
+  .fact{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .fact dt{font-weight:600}
+  .map{display:block;min-height:240px;border:2px solid var(--ink);background:
+       linear-gradient(90deg,transparent 49.5%,var(--line) 49.5% 50.5%,transparent 50.5%) 0 0/48px 48px,
+       linear-gradient(0deg,transparent 49.5%,var(--line) 49.5% 50.5%,transparent 50.5%) 0 0/48px 48px,var(--white);
+       position:relative;text-decoration:none}
+  .map span{position:absolute;inset:auto 16px 16px 16px;background:var(--ink);color:var(--paper);padding:12px 16px;font-weight:600;border-radius:3px;text-align:center}
+  .pin{position:absolute;left:50%;top:42%;width:30px;height:30px;margin:-30px 0 0 -15px;background:var(--carbon);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+  .pin::after{content:"";position:absolute;inset:9px;background:var(--white);border-radius:50%}
+
+  footer{padding:30px 0 40px;font-size:14px;color:var(--steel)}
+
+  /* mobile sticky action bar */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+  .dock a{display:flex;justify-content:center;align-items:center;gap:8px;height:62px;text-decoration:none;font-weight:600;font-size:17px}
+  .dock .d-call{background:var(--paper);color:var(--ink)}
+  .dock .d-wa{background:var(--wa);color:#fff}
+
+  @media (min-width:860px){
+    body{padding-bottom:0}
+    .dock{display:none}
+    .call-top{display:inline-block}
+    .hero{padding:72px 0 84px}
+    .hero-grid{grid-template-columns:1.25fr .9fr}
+    .steps{grid-template-columns:repeat(4,1fr);gap:28px;border-top:none}
+    .steps li{grid-template-columns:1fr;border-bottom:none;border-top:2px solid var(--ink);padding-top:18px}
+    .board{grid-template-columns:1fr 1fr;column-gap:48px}
+    .quotes{grid-template-columns:repeat(3,1fr)}
+    .book-grid,.visit-grid{grid-template-columns:1fr 1fr;align-items:start}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .tag{animation:sway 5s ease-in-out 1}
+    @keyframes sway{0%{transform:rotate(-9deg)}30%{transform:rotate(1deg)}60%{transform:rotate(-4.5deg)}100%{transform:rotate(-3deg)}}
+    html[dir="rtl"] .tag{animation:none}
+  }
+
+.hero{overflow:hidden}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;margin-bottom:18px}
+.open i{width:9px;height:9px;border-radius:50%;background:#1F9D55}
+.dash{background:var(--ink);color:var(--paper)}
+.dash .sec-intro{color:#B9C3BE}
+.dash-grid{display:grid;gap:30px}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#141c22;border-radius:18px;padding:14px;box-shadow:inset 0 0 0 2px #2c3943}
+.wl{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:12px;border:1.5px solid #2c3943;background:#0f151a;color:#3d4a54;font:600 13px var(--body);cursor:pointer;transition:color .3s,box-shadow .3s,border-color .3s,transform .15s}
+.wl span{color:#8a949c}.wl svg{width:44px;height:44px}
+.wl:hover{color:#6a7883}.wl:active{transform:scale(.96)}
+.wl.red[aria-pressed=true]{color:#ff4b3e;border-color:#ff4b3e66;box-shadow:0 0 22px -4px #ff4b3e}
+.wl.amber[aria-pressed=true]{color:#ffb21e;border-color:#ffb21e66;box-shadow:0 0 22px -4px #ffb21e}
+.wl[aria-pressed=true] span{color:var(--paper)}
+.verdict{background:var(--paper);color:var(--ink);border-radius:6px;padding:24px;min-height:260px}
+.v-empty{color:var(--steel);font-size:18px}
+.verdict h3{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05;margin-bottom:8px}
+.pill{display:inline-block;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;margin:10px 0 6px}
+.pill.red{background:#ffe1de;color:#a3160b}.pill.amber{background:#fff0cc;color:#7a4d00}
+.v-car{display:grid;gap:6px;font-weight:600;font-size:15px;margin:16px 0 12px}
+.v-note{font-size:13px;color:var(--steel);margin-top:12px}
+.v-body.swap{animation:vin .35s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.wl[aria-pressed=true] svg{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.open i{animation:ring 1.6s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #1F9D5588}100%{box-shadow:0 0 0 10px #1F9D5500}}}
+@media(min-width:860px){.dash-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+</style>
+</head>
+<body>
+
+<div class="demo" data-i18n="demo">Concept preview made for Shifter Auto Services. Not live yet.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Shifter Auto Services home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15" fill="none" stroke="#1F2A33" stroke-width="3"/>
+        <path d="M10 10v14M17 10v14M24 10v7M10 17h14" stroke="#1F2A33" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="24" cy="24" r="2.6" fill="#2D4BA0"/>
+      </svg>
+      <span><b>SHIFTER</b><small data-i18n="logoSub">Auto Services, Doha</small></span>
+    </a>
+    <div class="bar-actions">
+      <button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button>
+      <a class="call-top" href="tel:+97430030327" data-i18n="callShort">Call 3003 0327</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="open"><i></i><b data-open>Open now</b></div>
+        <h1 data-i18n="h1">Honest repairs, any hour.</h1>
+        <p class="lede" data-i18n="lede">A Doha workshop open 24 hours. We find the real fault, tell you the price before we touch anything, and charge only for what your car needs.</p>
+        <div class="proof">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span data-i18n="proof">4.8 from 150 Google reviews</span>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-wa" href="https://wa.me/97430030327" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            <span data-i18n="wa">WhatsApp us</span>
+          </a>
+          <a class="btn btn-call" href="tel:+97430030327" data-i18n="call">Call now</a>
+        </div>
+      </div>
+
+      <div class="tag-wrap" aria-label="Example repair tag">
+        <div class="string" aria-hidden="true"></div>
+        <div class="tag">
+          <h2><span data-i18n="tagTitle">Repair tag</span><span>#0327</span></h2>
+          <dl>
+            <div class="row"><dt data-i18n="tCar">Car</dt><dd data-i18n="tCarV">Land Cruiser 2019</dd></div>
+            <div class="row"><dt data-i18n="tIssue">Problem</dt><dd data-i18n="tIssueV">AC blowing warm</dd></div>
+            <div class="row"><dt data-i18n="tFound">Found</dt><dd data-i18n="tFoundV">Evaporator leak</dd></div>
+            <div class="row"><dt data-i18n="tPrice">Price</dt><dd data-i18n="tPriceV">Quoted first, no extras</dd></div>
+          </dl>
+          <div class="sign">
+            <span><i class="tick on" aria-hidden="true"></i><span data-i18n="tApproved">Approved by owner</span></span>
+            <em data-i18n="tReady">Ready today</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<section class="dash" id="lights">
+  <div class="wrap dash-grid">
+    <div>
+      <h2 class="sec" data-wl="h">Is that light on your dashboard serious?</h2>
+      <p class="sec-intro" data-wl="intro">Tap the light you can see. We'll tell you what it usually means and whether it's safe to keep driving.</p>
+      <div class="panel" role="group" aria-label="Dashboard warning lights">
+        <button type="button" class="wl amber" data-k="engine" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M10 18h6l3-4h10l2 4h5l3 4h3v10h-3l-3 4H14l-4-6H6V20h4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><span data-wl="engine_n">Check engine</span></button>
+        <button type="button" class="wl red" data-k="battery" aria-pressed="false"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 10h6M30 10h6M13 26h6M16 23v6M29 26h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span data-wl="battery_n">Battery</span></button>
+        <button type="button" class="wl red" data-k="oil" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M6 22h8l4 4h14l10-8-6 12H18l-4-4H6z M8 18h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 30c0 3-2 5-3 5s-3-2-3-5 3-6 3-6 3 3 3 6z" fill="currentColor"/></svg><span data-wl="oil_n">Oil pressure</span></button>
+        <button type="button" class="wl red" data-k="temp" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M24 6v22M24 10h6M24 16h6M24 22h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="32" r="5" fill="currentColor"/><path d="M8 40c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span data-wl="temp_n">Temperature</span></button>
+        <button type="button" class="wl amber" data-k="abs" aria-pressed="false"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 12c-4 7-4 17 0 24M40 12c4 7 4 17 0 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" font-family="Arial">ABS</text></svg><span data-wl="abs_n">ABS</span></button>
+        <button type="button" class="wl amber" data-k="tyre" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M12 38c-4-4-6-9-6-14 0-9 6-16 6-16h24s6 7 6 16c0 5-2 10-6 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 42h28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M24 16v10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="31" r="2.2" fill="currentColor"/></svg><span data-wl="tyre_n">Tyre pressure</span></button>
+      </div>
+    </div>
+    <div class="verdict" id="wlCard" aria-live="polite">
+      <p class="v-empty" data-wl="empty">Pick a light to see what it means.</p>
+      <div class="v-body" hidden>
+        <h3 id="wlTitle"></h3>
+        <p id="wlMean"></p>
+        <p class="pill" id="wlPill"></p>
+        <p id="wlDrive"></p>
+        <label class="v-car"><span data-wl="car">Your car</span><input id="wlCar" placeholder="e.g. Nissan Patrol 2018"></label>
+        <button class="btn btn-wa" type="button" id="wlSend"><span data-wl="send">Send this to a mechanic</span></button>
+        <p class="v-note" data-wl="note">General guidance only. If you're unsure, stop safely and call us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="sec" data-i18n="howH">How a repair works here</h2>
+      <p class="sec-intro" data-i18n="howP">No surprises on the bill. You decide at every step.</p>
+      <ol class="steps">
+        <li><div><h3 data-i18n="s1h">Tell us what's wrong</h3><p data-i18n="s1p">Send a WhatsApp message, a photo or a short video, or just drive in. We're open day and night.</p></div></li>
+        <li><div><h3 data-i18n="s2h">We find the real fault</h3><p data-i18n="s2p">Computer diagnostics and an experienced eye, so we fix the cause and not just the symptom.</p></div></li>
+        <li><div><h3 data-i18n="s3h">You approve the price</h3><p data-i18n="s3p">We explain what we found and what it costs. Nothing starts until you say yes.</p></div></li>
+        <li><div><h3 data-i18n="s4h">Drive away fixed</h3><p data-i18n="s4p">We call you when it's ready and show you the old parts if you'd like to see them.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2 class="sec" data-i18n="svcH">What we fix</h2>
+      <p class="sec-intro" data-i18n="svcP">Japanese, American, Korean and European cars. Ask about anything not on this list.</p>
+      <div class="board">
+        <div class="svc"><h3 data-i18n="v1">Diagnostics and check-engine lights</h3><a class="ask" href="#book" data-i18n="ask">Ask for a price</a><p data-i18n="v1p">Full computer scan and a clear explanation of what the warning means.</p></div>
+        <div class="svc"><h3 data-i18n="v2">Car AC repair</h3><a class="ask" href="#book" data-i18n="ask">Ask for a price</a><p data-i18n="v2p">Gas refill, leak repair, evaporators and compressors. Built for Qatar summers.</p></div>
+        <div class="svc"><h3 data-i18n="v3">Engine and tune-ups</h3><a class="ask" href="#book" data-i18n="ask">Ask for a price</a><p data-i18n="v3p">Rough idle, power loss, oil leaks, overheating and scheduled tune-ups.</p></div>
+        <div class="svc"><h3 data-i18n="v4">Electrical and dashboard</h3><a class="ask" href="#book" data-i18n="ask">Ask for a price</a><p data-i18n="v4p">Windows, wiring, sensors, lights, and dashboard removal and repair.</p></div>
+        <div class="svc"><h3 data-i18n="v5">Brakes and suspension</h3><a class="ask" href="#book" data-i18n="ask">Ask for a price</a><p data-i18n="v5p">Pads, discs, shocks and noises you'd rather not hear on the expressway.</p></div>
+        <div class="svc"><h3 data-i18n="v6">Regular servicing</h3><a class="ask" href="#book" data-i18n="ask">Ask for a price</a><p data-i18n="v6p">Oil, filters, fluids and inspections to keep your car reliable.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2 class="sec" data-i18n="revH">What drivers say</h2>
+      <p class="sec-intro" data-i18n="revP">From our reviews on Google Maps.</p>
+      <div class="quotes">
+        <blockquote><p>“Finding an honest workshop with skilled technicians … doesn't happen everyday.”</p><cite>Mayukha de Silva, Google review</cite></blockquote>
+        <blockquote><p>“They will not charge you anything else. Service 10 out of 10.”</p><cite>AbdurRahman Rafi, Google review</cite></blockquote>
+        <blockquote><p>“An exceptionally talented team led by Supervisor Master Younes.”</p><cite>Mohammad Inayat Khan, Google review</cite></blockquote>
+      </div>
+      <a class="g-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ4yrzI_3PRT4RaxJOdEeAJe0" target="_blank" rel="noopener" data-i18n="allRev">Read all 150 reviews on Google</a>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <h2 class="sec" data-i18n="bookH">Book a check</h2>
+        <p class="sec-intro" data-i18n="bookP">Fill this in and it opens WhatsApp with your message ready to send. We usually reply within minutes.</p>
+      </div>
+      <form id="bookForm" novalidate>
+        <label><span data-i18n="fName">Your name</span><input id="fName" autocomplete="name" required></label>
+        <label><span data-i18n="fCar">Car make, model and year</span><input id="fCar" data-i18n-ph="fCarPh" placeholder="e.g. Nissan Patrol 2020" required></label>
+        <label><span data-i18n="fService">What do you need?</span>
+          <select id="fService">
+            <option data-i18n="v1">Diagnostics and check-engine lights</option>
+            <option data-i18n="v2">Car AC repair</option>
+            <option data-i18n="v3">Engine and tune-ups</option>
+            <option data-i18n="v4">Electrical and dashboard</option>
+            <option data-i18n="v5">Brakes and suspension</option>
+            <option data-i18n="v6">Regular servicing</option>
+            <option data-i18n="other">Something else</option>
+          </select>
+        </label>
+        <label><span data-i18n="fMsg">Describe the problem</span><textarea id="fMsg" data-i18n-ph="fMsgPh" placeholder="What happens, and since when?"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-wa" type="submit" data-i18n="send">Send on WhatsApp</button>
+        <p class="hint" data-i18n="hint">Prefer to talk? Call 3003 0327, any time.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 class="sec" data-i18n="visitH">Visit the workshop</h2>
+        <dl class="facts">
+          <div class="fact"><dt data-i18n="hours">Hours</dt><dd data-i18n="hoursV">Open 24 hours, every day</dd></div>
+          <div class="fact"><dt data-i18n="phone">Phone</dt><dd><a href="tel:+97430030327">+974 3003 0327</a></dd></div>
+          <div class="fact"><dt data-i18n="where">Location</dt><dd data-i18n="whereV">Doha, Qatar (plus code 6GRF+WR)</dd></div>
+        </dl>
+      </div>
+      <a class="map" href="https://www.google.com/maps/place/?q=place_id:ChIJ4yrzI_3PRT4RaxJOdEeAJe0" target="_blank" rel="noopener">
+        <i class="pin" aria-hidden="true"></i>
+        <span data-i18n="dir">Get directions in Google Maps</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-i18n="foot">© 2026 Shifter Auto Services, Doha, Qatar</div>
+</footer>
+
+<nav class="dock" aria-label="Quick contact">
+  <a class="d-call" href="tel:+97430030327" data-i18n="call">Call now</a>
+  <a class="d-wa" href="https://wa.me/97430030327" target="_blank" rel="noopener" data-i18n="wa">WhatsApp us</a>
+</nav>
+
+<script>
+const AR = {
+  demo:"نموذج تجريبي مُعدّ لشركة شفتر لخدمات السيارات. الموقع غير منشور بعد.",
+  logoSub:"لخدمات السيارات، الدوحة",
+  callShort:"اتصل 3003 0327",
+  h1:"إصلاح أمين، في أي ساعة.",
+  lede:"ورشة في الدوحة تعمل 24 ساعة. نكتشف العطل الحقيقي، ونخبرك بالسعر قبل أن نبدأ، ولا نأخذ منك إلا ثمن ما تحتاجه سيارتك فعلاً.",
+  proof:"تقييم 4.8 من 150 مراجعة على جوجل",
+  wa:"راسلنا واتساب", call:"اتصل الآن",
+  tagTitle:"بطاقة الإصلاح", tCar:"السيارة", tCarV:"لاندكروزر 2019", tIssue:"المشكلة", tIssueV:"المكيّف يطلع هواء حار",
+  tFound:"السبب", tFoundV:"تسريب في الإيفابوريتر", tPrice:"السعر", tPriceV:"محدد مسبقاً، بلا إضافات", tApproved:"وافق صاحب السيارة", tReady:"جاهزة اليوم",
+  howH:"كيف يتم الإصلاح عندنا", howP:"لا مفاجآت في الفاتورة. القرار لك في كل خطوة.",
+  s1h:"أخبرنا بالمشكلة", s1p:"أرسل رسالة واتساب أو صورة أو فيديو قصير، أو تعال مباشرة. نحن نعمل ليلاً ونهاراً.",
+  s2h:"نكتشف العطل الحقيقي", s2p:"فحص بالكمبيوتر وخبرة فنية، لنصلح السبب لا العَرَض فقط.",
+  s3h:"توافق على السعر", s3p:"نشرح لك ما وجدناه وكم يكلّف. لا نبدأ قبل موافقتك.",
+  s4h:"استلم سيارتك جاهزة", s4p:"نتصل بك عند الانتهاء، ونريك القطع القديمة إن رغبت.",
+  svcH:"ما نصلحه", svcP:"سيارات يابانية وأمريكية وكورية وأوروبية. اسألنا عن أي شيء غير موجود في القائمة.",
+  ask:"اطلب السعر",
+  v1:"الفحص بالكمبيوتر ولمبة المحرك", v1p:"فحص كامل بالكمبيوتر وشرح واضح لمعنى التنبيه.",
+  v2:"صيانة مكيّف السيارة", v2p:"تعبئة غاز، إصلاح التسريب، الإيفابوريتر والكمبروسر. جاهزون لصيف قطر.",
+  v3:"المحرك والتيون أب", v3p:"رجفة، ضعف في العزم، تسريب زيت، ارتفاع الحرارة، وصيانة دورية للمحرك.",
+  v4:"الكهرباء والطبلون", v4p:"النوافذ، الأسلاك، الحساسات، الإضاءة، وفك الطبلون وإصلاحه.",
+  v5:"الفرامل والمساعدات", v5p:"الفحمات والديسكات والمساعدات، والأصوات التي لا تريد سماعها على الطريق السريع.",
+  v6:"الصيانة الدورية", v6p:"الزيت والفلاتر والسوائل والفحص الدوري لتبقى سيارتك موثوقة.",
+  other:"شيء آخر",
+  revH:"ماذا يقول السائقون", revP:"من مراجعاتنا على خرائط جوجل.", allRev:"اقرأ جميع المراجعات الـ150 على جوجل",
+  bookH:"احجز فحصاً", bookP:"املأ النموذج وسيفتح واتساب برسالتك جاهزة للإرسال. نرد عادةً خلال دقائق.",
+  fName:"اسمك", fCar:"نوع السيارة وموديلها وسنتها", fCarPh:"مثال: نيسان باترول 2020", fService:"ماذا تحتاج؟",
+  fMsg:"صف المشكلة", fMsgPh:"ماذا يحدث، ومنذ متى؟", send:"أرسل عبر واتساب", hint:"تفضّل الاتصال؟ اتصل على 3003 0327 في أي وقت.",
+  visitH:"زر الورشة", hours:"الدوام", hoursV:"مفتوح 24 ساعة، كل يوم", phone:"الهاتف", where:"الموقع", whereV:"الدوحة، قطر (رمز الموقع 6GRF+WR)",
+  dir:"الاتجاهات عبر خرائط جوجل", foot:"© 2026 شفتر لخدمات السيارات، الدوحة، قطر",
+  errName:"اكتب اسمك ونوع سيارتك ليعرف الفني من يكلّم."
+};
+const EN = {errName:"Add your name and car so the technician knows who they're talking to."};
+document.querySelectorAll('[data-i18n]').forEach(el=>{EN[el.dataset.i18n]=EN[el.dataset.i18n]||el.textContent.trim()});
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>{EN[el.dataset.i18nPh]=el.placeholder});
+let lang='en';
+function setLang(l){
+  lang=l; const d=l==='ar'?AR:EN;
+  document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n]; if(v) el.textContent=v});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=d[el.dataset.i18nPh]; if(v) el.placeholder=v});
+  document.getElementById('lang').textContent=l==='ar'?'English':'عربي';
+  document.getElementById('err').textContent='';
+}
+document.getElementById('lang').addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=fName.value.trim(), c=fCar.value.trim(), s=fService.value, m=fMsg.value.trim();
+  if(!n||!c){document.getElementById('err').textContent=(lang==='ar'?AR:EN).errName; return;}
+  const msg = lang==='ar'
+    ? `مرحباً شفتر، أنا ${n}.\nالسيارة: ${c}\nالخدمة: ${s}${m?`\nالتفاصيل: ${m}`:''}`
+    : `Hi Shifter, I'm ${n}.\nCar: ${c}\nService: ${s}${m?`\nDetails: ${m}`:''}`;
+  window.open('https://wa.me/97430030327?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+
+(function(){
+const D={en:{h:"Is that light on your dashboard serious?",intro:"Tap the light you can see. We'll tell you what it usually means and whether it's safe to keep driving.",
+empty:"Pick a light to see what it means.",car:"Your car",carPh:"e.g. Nissan Patrol 2018",send:"Send this to a mechanic",note:"General guidance only. If you're unsure, stop safely and call us.",
+red:"Stop and call us",amber:"Get it checked soon",msg:"Hi Shifter, my dashboard is showing this light:",carL:"Car",open:"Open now",inDoha:"in Doha",
+engine_n:"Check engine",engine_m:"The engine computer has found a fault. It can be anything from a loose fuel cap to a misfire.",engine_d:"Usually you can drive gently, but get it scanned soon. If the light is flashing, slow down and come in straight away.",
+battery_n:"Battery",battery_m:"The battery isn't being charged, often because of the alternator or a belt.",battery_d:"Only drive a short distance. The car can cut out once the battery runs flat.",
+oil_n:"Oil pressure",oil_m:"Oil isn't reaching the engine properly.",oil_d:"Stop safely and switch off the engine. Driving on can badly damage it.",
+temp_n:"Temperature",temp_m:"The engine is overheating, which is common in Qatar's summer.",temp_d:"Pull over, switch off and let it cool. Never open the radiator cap while it's hot.",
+abs_n:"ABS",abs_m:"The anti-lock braking system has a fault.",abs_d:"Your normal brakes usually still work, but without anti-lock. Drive carefully and book a check.",
+tyre_n:"Tyre pressure",tyre_m:"One or more tyres are low on air.",tyre_d:"Check and fill your tyres. If the light stays on, you may have a slow puncture."},
+ar:{h:"هل اللمبة المضاءة في الطبلون خطيرة؟",intro:"اضغط على اللمبة التي تراها، ونخبرك بمعناها عادةً وهل القيادة آمنة.",
+empty:"اختر لمبة لتعرف معناها.",car:"سيارتك",carPh:"مثال: نيسان باترول 2018",send:"أرسلها لميكانيكي",note:"إرشادات عامة فقط. إذا لم تكن متأكداً، توقف بأمان واتصل بنا.",
+red:"توقف واتصل بنا",amber:"افحصها قريباً",msg:"مرحباً شفتر، تظهر عندي هذه اللمبة في الطبلون:",carL:"السيارة",open:"مفتوح الآن",inDoha:"بتوقيت الدوحة",
+engine_n:"لمبة المحرك",engine_m:"كمبيوتر المحرك اكتشف عطلاً، قد يكون بسيطاً كغطاء البنزين أو أكبر كخلل في الاحتراق.",engine_d:"غالباً يمكنك القيادة بهدوء، لكن افحصها قريباً. إذا كانت اللمبة تومض، خفف السرعة وتعال فوراً.",
+battery_n:"البطارية",battery_m:"البطارية لا تُشحن، وغالباً السبب الدينامو أو السير.",battery_d:"قد لمسافة قصيرة فقط. قد تتوقف السيارة عندما تفرغ البطارية.",
+oil_n:"ضغط الزيت",oil_m:"الزيت لا يصل إلى المحرك بشكل صحيح.",oil_d:"توقف بأمان وأطفئ المحرك. الاستمرار في القيادة قد يتلفه.",
+temp_n:"الحرارة",temp_m:"المحرك يسخن أكثر من اللازم، وهذا شائع في صيف قطر.",temp_d:"توقف جانباً وأطفئ المحرك واتركه يبرد. لا تفتح غطاء الرديتر وهو ساخن.",
+abs_n:"ABS",abs_m:"يوجد عطل في نظام منع انغلاق الفرامل.",abs_d:"الفرامل العادية تعمل غالباً لكن بدون ABS. قد بحذر واحجز فحصاً.",
+tyre_n:"ضغط الإطارات",tyre_m:"إطار أو أكثر ضغطه منخفض.",tyre_d:"افحص الإطارات واملأها بالهواء. إذا بقيت اللمبة مضاءة فقد يكون هناك ثقب بطيء."}};
+const lang=()=>document.documentElement.lang==='ar'?'ar':'en';const t=k=>D[lang()][k];let cur=null;
+const card=document.getElementById('wlCard'),body=card.querySelector('.v-body'),empty=card.querySelector('.v-empty');
+function text(){document.querySelectorAll('[data-wl]').forEach(e=>e.textContent=t(e.dataset.wl));document.getElementById('wlCar').placeholder=t('carPh');
+const o=document.querySelector('[data-open]');if(o){const tm=new Intl.DateTimeFormat(lang()==='ar'?'ar-QA':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Qatar'}).format(new Date());o.textContent=t('open')+' · '+tm+' '+t('inDoha')}
+if(cur)fill(false)}
+function fill(anim){const b=document.querySelector('.wl[data-k="'+cur+'"]'),sev=b.classList.contains('red')?'red':'amber';
+document.getElementById('wlTitle').textContent=t(cur+'_n');document.getElementById('wlMean').textContent=t(cur+'_m');document.getElementById('wlDrive').textContent=t(cur+'_d');
+const p=document.getElementById('wlPill');p.className='pill '+sev;p.textContent=t(sev);empty.hidden=true;body.hidden=false;
+if(anim){body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap')}}
+document.querySelectorAll('.wl').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;document.querySelectorAll('.wl').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));fill(true)}));
+document.getElementById('wlSend').onclick=()=>{const car=document.getElementById('wlCar').value.trim();
+const msg=[t('msg')+' '+t(cur+'_n')].concat(car?[t('carL')+': '+car]:[]).join('\n');window.open('https://wa.me/97430030327?text='+encodeURIComponent(msg),'_blank','noopener')};
+new MutationObserver(text).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});text();setInterval(text,30000)})();
+</script>
+</body>
+</html>
