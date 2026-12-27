@@ -362,3 +362,17 @@ html[dir=ltr] .next-l svg{transform:scaleX(-1)}
 .inner .news{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}
 @media(min-width:680px){.inner .news{grid-template-columns:1fr 1fr}.next-l{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1040px){.inner .news{grid-template-columns:repeat(3,1fr)}.inner>section{padding:64px 0 84px}.ph-top{padding:44px 0 64px}.ph-top svg.inf{inset-inline-end:-40px;width:620px;opacity:.14}}
+
+/* ---------- side margins: tablets and computers ---------- */
+@media(min-width:720px){
+  .wrap{max-width:none;width:min(1040px,84%);padding:0}
+  .news{margin:0;padding:4px 0 18px}
+}
+@media(min-width:1100px){
+  h1{font-size:clamp(46px,4.6vw,62px)}
+  nav.main{gap:18px;font-size:14.5px}
+  nav.main a,.cta-s,.lang{white-space:nowrap}
+  .hero-grid{gap:32px}
+  .news{grid-auto-columns:calc((100% - 32px)/3)}
+  .imp-grid,.ct-grid,.story-grid{gap:48px}
+}
